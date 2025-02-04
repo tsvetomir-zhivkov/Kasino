@@ -1,0 +1,53 @@
+[debug] > Exec(run, None, None)
+[debug] Evaluating tasks: Compile / run
+[debug] Running task... Cancel: Signal, check cycles: false, forcegc: true
+[info] downloading https://repo1.maven.org/maven2/org/scalafx/scalafx_3/22.0.0-R33/scalafx_3-22.0.0-R33.pom
+[info] downloaded https://repo1.maven.org/maven2/org/scalafx/scalafx_3/22.0.0-R33/scalafx_3-22.0.0-R33.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-controls/22/javafx-controls-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-media/22/javafx-media-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-web/22/javafx-web-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-graphics/22/javafx-graphics-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-base/22/javafx-base-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-swing/22/javafx-swing-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-controls/22/javafx-controls-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-fxml/22/javafx-fxml-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-fxml/22/javafx-fxml-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-web/22/javafx-web-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-swing/22/javafx-swing-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-graphics/22/javafx-graphics-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-base/22/javafx-base-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-media/22/javafx-media-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx/22/javafx-22.pom
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx/22/javafx-22.pom
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-swing/22/javafx-swing-22-win.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-fxml/22/javafx-fxml-22-win.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-web/22/javafx-web-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-media/22/javafx-media-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-swing/22/javafx-swing-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-media/22/javafx-media-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-swing/22/javafx-swing-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-controls/22/javafx-controls-22.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-web/22/javafx-web-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/scalafx/scalafx_3/22.0.0-R33/scalafx_3-22.0.0-R33.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-media/22/javafx-media-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-controls/22/javafx-controls-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-swing/22/javafx-swing-22-win.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-graphics/22/javafx-graphics-22.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-controls/22/javafx-controls-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-fxml/22/javafx-fxml-22.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-fxml/22/javafx-fxml-22-win.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-web/22/javafx-web-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-graphics/22/javafx-graphics-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-base/22/javafx-base-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-fxml/22/javafx-fxml-22.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-graphics/22/javafx-graphics-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-base/22/javafx-base-22-win.jar
+[info] downloading https://repo1.maven.org/maven2/org/openjfx/javafx-base/22/javafx-base-22.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-base/22/javafx-base-22.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-media/22/javafx-media-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/scalafx/scalafx_3/22.0.0-R33/scalafx_3-22.0.0-R33.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-graphics/22/javafx-graphics-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-controls/22/javafx-controls-22-win.jar
+[info] downloaded https://repo1.maven.org/maven2/org/openjfx/javafx-web/22/javafx-web-22-win.jar
+[info] compiling 1 Scala source to C:\Users\tsvet\TestProgram\Project\Kasino\target\scala-3.3.5\classes ...
+[info] done compiling
