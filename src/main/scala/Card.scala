@@ -2,6 +2,8 @@ trait Card:
   val symbol: CardSymbol
   val name : String
 
+  override def toString: String = name
+
   // onTable and inHand has an effect on the value of the card
   var onTable: Boolean = false
   var inHand: Boolean = false

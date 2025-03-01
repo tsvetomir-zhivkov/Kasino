@@ -1,8 +1,9 @@
 import scala.collection.mutable.Buffer
+import scala.util.Random
 
 object Deck:
-  
-  val cards = Buffer[Card](twoOfDiamonds, threeOfDiamonds, fourOfDiamonds, fiveOfDiamonds,
+
+  private var cards = Buffer[Card](twoOfDiamonds, threeOfDiamonds, fourOfDiamonds, fiveOfDiamonds,
     sixOfDiamonds, sevenOfDiamonds, eightOfDiamonds, nineOfDiamonds, tenOfDiamonds, jackOfDiamonds,
     queenOfDiamonds, kingOfDiamonds, aceOfDiamonds, twoOfClubs, threeOfClubs, fourOfClubs, fiveOfClubs,
     sixOfClubs, sevenOfClubs, eightOfClubs, nineOfClubs, tenOfClubs, jackOfClubs, queenOfClubs, kingOfClubs,
@@ -10,6 +11,14 @@ object Deck:
     eightOfHearts, nineOfHearts, tenOfHearts, jackOfHearts, queenOfHearts, kingOfHearts, aceOfHearts,
     twoOfSpades, threeOfSpades, fourOfSpades, fiveOfSpades, sixOfSpades, sevenOfSpades, eightOfSpades,
     nineOfSpades, tenOfSpades, jackOfSpades, queenOfSpades, kingOfSpades, aceOfSpades)
-  
-  
-  def shuffleDeck(): Unit = ???
+
+
+  def shuffleDeck(): Unit = cards = Random.shuffle(cards)
+
+    override def toString: String =
+      var result = ""
+      for i <- cards do
+        result += i.toString + "\n"
+      result
+
+    def deck = cards
