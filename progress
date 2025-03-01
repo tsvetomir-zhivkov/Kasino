@@ -1,3 +1,11 @@
 24.2.2025
 All cards are implemented as objects
 Player class started (nothing implemented yet)
+
+1.3.2025
+Table-class, Game-class and Deck-object
+dealCards implemented (Player-class)
+pickCard implemented (Player-class)
+putCard implemented (Table-
+Now I am using pickCard(deck.take, deck.take), because Seq does not work
+I have to find another solution.

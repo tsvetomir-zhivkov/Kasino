@@ -26,6 +26,14 @@ class Game:
 
 @main
 def test() =
-  val table = Table()
+  val p1 = Player("Stefan")
+  val p2 = Player("Juho")
+  val table = Table(p1, p2)
+  // this will be implemented in Table-class in future
+  p1.table = table
+  p2.table = table
   table.shuffleCards()
-  println(table.cardDeck)
+  p1.dealCards()
+  println(table.cards)
+  println(p1.hand)
+  print(p2.hand)

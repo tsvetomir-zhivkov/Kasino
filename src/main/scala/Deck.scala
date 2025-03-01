@@ -22,3 +22,10 @@ object Deck:
       result
 
     def deck = cards
+
+    def take =
+      val card = cards.head
+      cards = cards.drop(1)
+      card
+
+
