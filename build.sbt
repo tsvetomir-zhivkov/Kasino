@@ -8,3 +8,4 @@ lazy val root = (project in file("."))
   )
 
 libraryDependencies += "org.scalafx" % "scalafx_3" % "22.0.0-R33"
+libraryDependencies += "org.scalatest" % "scalatest_2.11" % "2.2.4"

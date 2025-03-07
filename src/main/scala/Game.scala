@@ -24,16 +24,26 @@ class Game:
 
   def draw: Unit = ???
 
+// TODO: Check that there is not duplicating cards
 @main
 def test() =
   val p1 = Player("Stefan")
   val p2 = Player("Juho")
-  val table = Table(p1, p2)
-  // this will be implemented in Table-class in future
-  p1.table = table
-  p2.table = table
-  table.shuffleCards()
-  p1.dealCards()
+  val table = Table()
+  table.joinTable(p1)
+  table.joinTable(p2)
+  //table.shuffleCards()
+  //p1.dealCards()
+  p1.hand = Buffer(twoOfDiamonds, sixOfSpades, aceOfClubs, tenOfDiamonds)
+  p2.hand = Buffer(threeOfHearts, sevenOfHearts, eightOfSpades, kingOfSpades)
   println(table.cards)
-  println(p1.hand)
-  print(p2.hand)
+  println(p1.playersHand)
+  println(p2.playersHand)
+
+  //println(p1.playCard(p1.playersHand.head, twoOfClubs))
+  println(p2.playCard(threeOfHearts, twoOfClubs, aceOfHearts))
+  println(table.cards)
+  println(p1.playersHand)
+  println(p1.playersCollectedCard)
+  println(p2.playersHand)
+  println(p2.playersCollectedCard)
