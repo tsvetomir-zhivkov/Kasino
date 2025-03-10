@@ -21,8 +21,8 @@ class Table():
   
   
   // all cards on the table
-  // A TEST BUFFER
-  private val cardsOnTable: Buffer[Card] = Buffer(queenOfClubs, twoOfClubs, aceOfHearts, fiveOfDiamonds)
+  // it will be public and var for tests
+  var cardsOnTable: Buffer[Card] = Buffer()
   
   val chosenCards: Buffer[Card] = Buffer()
 
@@ -30,7 +30,7 @@ class Table():
 
   def shuffleCards() = cardDeck.shuffleDeck()
   
-  def putCard(card: Card*): Unit = 
+  def putCard(card: Seq[Card]): Unit = 
     card.foreach( n =>
       n.onTable = true
       n.inHand = false
