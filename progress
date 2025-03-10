@@ -14,7 +14,7 @@ I have to find another solution.
 Players can pick and play cards correctly.
 Cards can be put on table and removed from table.
 Players can collect cards.
-TODO: I have to make several tests, but for some reason scalatest does not work. It sais that it is not in org.
+TODO: I have to make several tests, but for some reason scalatest does not work. It says that it is not in org.
 If you read this, pls tell me how to fix it, I want to implement the tests :(
-It also sais that scalafx is not in org in project Main, but I can run it from sbt shell.
+It also says that scalafx is not in org in project Main, but I can run it from sbt shell.
 TODO: Exceptions
