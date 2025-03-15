@@ -18,3 +18,8 @@ TODO: I have to make several tests, but for some reason scalatest does not work.
 If you read this, pls tell me how to fix it, I want to implement the tests :(
 It also says that scalafx is not in org in project Main, but I can run it from sbt shell.
 TODO: Exceptions
+
+15.3.2025
+resources - pictures of the cards.
+GUI that shows the cards, if they are dealed before starting the GUI.
+Button deal that works correctly, but the GUI does not update automatically. It's fixed!!!

@@ -6,13 +6,15 @@ import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label}
 import scalafx.scene.image.ImageView
 import scalafx.scene.layout.{FlowPane, HBox, Pane, VBox}
-import scalafx.collections.ObservableBuffer
 
-private def changeToObservableBuffer(m: Array[ImageView]) =
-  val r = ObservableBuffer[ImageView]()
-  for i <- m do
-    r += i
-  r
+import scala.collection.mutable.Buffer
+
+
+private def updateFlowPane(flowPane: FlowPane, changeinCards: Buffer[ImageView], who: String) =
+  flowPane.children.clear()
+  flowPane.children = changeinCards :+ Label(who)
+
+
 
 object TestInterface extends JFXApp3:
 
@@ -31,17 +33,17 @@ object TestInterface extends JFXApp3:
     table.shuffleCards()
 
     // Either val or def
-    val player2 =   (p2.playersHand.map( n =>
-      new ImageView(n.pictureURL) {
-        fitWidth = 100.0
-        fitHeight = 100.0 }))
-
-    val player1 = p1.playersHand.map( n =>
+    def player2 = p2.playersHand.map( n =>
       new ImageView(n.pictureURL) {
         fitWidth = 100.0
         fitHeight = 100.0 })
 
-    val table1 = table.cardsOnTable.map( n =>
+    def player1 = p1.playersHand.map( n =>
+      new ImageView(n.pictureURL) {
+        fitWidth = 100.0
+        fitHeight = 100.0 })
+
+    def table1 = table.cardsOnTable.map( n =>
       new ImageView(n.pictureURL) {
         fitWidth = 100.0
         fitHeight = 100.0 })
@@ -61,8 +63,9 @@ object TestInterface extends JFXApp3:
     val deal = new Button("dealCards"):
       onAction = (event) =>
         p1.dealCards()
-        println(flow3.getChildren)
-        println(player1)
+        updateFlowPane(flow1, player2, "player2")
+        updateFlowPane(flow2, table1, "table")
+        updateFlowPane(flow3, player1, "player1")
 
     val buttons = new VBox:
       children = Array(deal)
