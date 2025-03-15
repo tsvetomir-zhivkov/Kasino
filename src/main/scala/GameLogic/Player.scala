@@ -1,8 +1,11 @@
+package GameLogic
+
 import scala.collection.mutable.Buffer
 
 class Player(val name: String):
 
   var table: Table = null
+  // TODO: private val hand... 
   var hand: Buffer[Card] = Buffer()
   private val collectedCards: Buffer[Card] = Buffer()
   val points: Int = 0

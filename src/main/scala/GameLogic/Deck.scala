@@ -1,3 +1,5 @@
+package GameLogic
+
 import scala.collection.mutable.Buffer
 import scala.util.Random
 
@@ -23,9 +25,9 @@ object Deck:
 
     def deck = cards
 
-    def take =
-      val card = cards.head
-      cards = cards.drop(1)
-      card
+    def take(n: Int) =
+      val card = cards.take(n)
+      cards = cards.drop(n)
+      card.toSeq
 
 

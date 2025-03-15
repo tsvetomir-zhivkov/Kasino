@@ -1,3 +1,5 @@
+package GameLogic
+
 import scala.collection.mutable.Buffer
 
 class Game:
@@ -33,17 +35,17 @@ def test() =
   table.joinTable(p1)
   table.joinTable(p2)
   //table.shuffleCards()
-  //p1.dealCards()
-  p1.hand = Buffer(twoOfDiamonds, sixOfSpades, aceOfClubs, tenOfDiamonds)
-  p2.hand = Buffer(threeOfHearts, sevenOfHearts, eightOfSpades, kingOfSpades)
+  p1.dealCards()
+  /*p1.hand = Buffer(twoOfDiamonds, sixOfSpades, aceOfClubs, tenOfDiamonds)
+  p2.hand = Buffer(threeOfHearts, sevenOfHearts, eightOfSpades, kingOfSpades)*/
   println(table.cards)
   println(p1.playersHand)
   println(p2.playersHand)
 
   //println(p1.playCard(p1.playersHand.head, twoOfClubs))
-  println(p2.playCard(threeOfHearts, twoOfClubs, aceOfHearts))
+ /* println(p2.playCard(threeOfHearts, Seq(twoOfClubs, aceOfHearts))
   println(table.cards)
   println(p1.playersHand)
   println(p1.playersCollectedCard)
   println(p2.playersHand)
-  println(p2.playersCollectedCard)
+  println(p2.playersCollectedCard)*/

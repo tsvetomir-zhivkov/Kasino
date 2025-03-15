@@ -1,3 +1,4 @@
+import GameLogic.{Player, Table, aceOfClubs, aceOfDiamonds, aceOfHearts, eightOfSpades, kingOfSpades, queenOfHearts, sevenOfHearts, sevenOfSpades, sixOfSpades, tenOfDiamonds, threeOfHearts, twoOfClubs, twoOfDiamonds}
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.*
 

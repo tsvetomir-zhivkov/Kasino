@@ -1,3 +1,5 @@
+package GameLogic
+
 import scala.collection.mutable.Buffer
 import scala.util.Random
 
