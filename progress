@@ -23,3 +23,7 @@ TODO: Exceptions
 resources - pictures of the cards.
 GUI that shows the cards, if they are dealed before starting the GUI.
 Button deal that works correctly, but the GUI does not update automatically. It's fixed!!!
+
+19.3.2025
+GUI has some functionality. I wanted to see how will the GUI work overall.
+I will make a new GUI with better view and better functions.

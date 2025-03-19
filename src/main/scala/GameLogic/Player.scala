@@ -64,6 +64,7 @@ class Player(val name: String):
     if cardsThatCanBePlayed.isEmpty then
       this.hand -= card
       table.putCard(Seq(card))
+      card.cardOnTable()
       true
     else
       false
