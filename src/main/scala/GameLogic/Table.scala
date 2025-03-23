@@ -3,7 +3,6 @@ package GameLogic
 import scala.collection.mutable.Buffer
 import scala.util.Random
 
-// Situation where there are only two players
 class Table():
 
   var players: Seq[Player] = Seq()
@@ -19,30 +18,30 @@ class Table():
       random player
     else
       nextplayer*/
+  
+  // Cards on table
+  private val cardsOnTable: Buffer[Card] = Buffer()
 
-  
-  
-  // all cards on the table
-  // it will be public and var for tests
-  var cardsOnTable: Buffer[Card] = Buffer()
-  
-  val chosenCards: Buffer[Card] = Buffer()
+  // Cards on table chosen by the player so he can check if he can take particular combinations of cards
+  private val chosenCards: Buffer[Card] = Buffer()
 
   val cardDeck = Deck
+
+  def chooseCard(card: Card) = chosenCards += card
+  
+  def unChooseCard(card: Card) = chosenCards -= card
 
   def shuffleCards() = cardDeck.shuffleDeck()
   
   def putCard(card: Seq[Card]): Unit = 
-    card.foreach( n =>
-      n.onTable = true
-      n.inHand = false
-      )
+    card.foreach(_.cardOnTable())
     cardsOnTable ++= card
     
   
-  // It may help in the future
-  def takeCard(card: Card*): Seq[Card] = 
+  // take particular cards from the table
+  def takeCard(card: Seq[Card]): Unit =
     cardsOnTable --= card
-    card
-  
+
   def cards = cardsOnTable
+  
+  def chosenCardsByPlayer = chosenCards

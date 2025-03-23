@@ -2,11 +2,11 @@ package GUI
 
 import GameLogic.*
 import scalafx.application.JFXApp3
+import scalafx.event.ActionEvent
 import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label}
 import scalafx.scene.image.ImageView
 import scalafx.scene.layout.{FlowPane, HBox, Pane, VBox}
-import scalafx.event.ActionEvent
 
 import scala.collection.mutable.Buffer
 
@@ -62,7 +62,7 @@ object TestInterface extends JFXApp3:
 
     def player1 = p1.playersHand.map(kortit(_))
 
-    def table1 = table.cardsOnTable.map(kortit(_))
+    def table1 = table.cards.map(kortit(_))
 
     kortit.foreach((a, b) => b.onMouseClicked = (event) => if table1.contains(b) then chosenCardsFromTable = chosenCardsFromTable + b)
 
@@ -80,7 +80,7 @@ object TestInterface extends JFXApp3:
 
     val deal = new Button("dealCards"):
       onAction = (event) =>
-        p1.dealCards()
+        p1.deal()
         updateFlowPane(flow1, player2, "player2")
         updateFlowPane(flow2, table1, "table")
         updateFlowPane(flow3, player1, "player1")
@@ -97,7 +97,7 @@ object TestInterface extends JFXApp3:
         println(chosenCardsFromTable.map( n => getByValue(kortit, n)).toSeq)
         println(chosenCard)
         println(p2.playCard(getByValue(kortit, chosenCard), chosenCardsFromTable.map( n => getByValue(kortit, n)).toSeq))
-        println(p2.hand)
+        println(p2.playersHand)
         updateFlowPane(flow1, player2, "player2")
         updateFlowPane(flow2, table1, "table")
         updateFlowPane(flow3, player1, "player1")

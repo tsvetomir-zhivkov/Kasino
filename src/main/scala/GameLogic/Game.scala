@@ -2,17 +2,14 @@ package GameLogic
 
 import scala.collection.mutable.Buffer
 
-class Game:
-
-  val table: Table = ???
-
-  val players: Set[Player] = Set()
+class Game(val players: Set[Player], val gameMode: GameMode):
+  
+  val table: Table = Table()
+  players.foreach(table.joinTable(_))
 
   val currentRound = ???
 
   val game = ???
-
-  val gameMode = ???
 
   val freezedPoints: Int = ???
 
@@ -35,7 +32,7 @@ def test() =
   table.joinTable(p1)
   table.joinTable(p2)
   //table.shuffleCards()
-  p1.dealCards()
+  p1.deal()
   /*p1.hand = Buffer(twoOfDiamonds, sixOfSpades, aceOfClubs, tenOfDiamonds)
   p2.hand = Buffer(threeOfHearts, sevenOfHearts, eightOfSpades, kingOfSpades)*/
   println(table.cards)
