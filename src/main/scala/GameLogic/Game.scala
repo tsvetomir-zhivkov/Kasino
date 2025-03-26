@@ -2,26 +2,26 @@ package GameLogic
 
 import scala.collection.mutable.Buffer
 
-class Game(val players: Set[Player], val gameMode: GameMode):
+class Game(val players: Set[Player]): //val gameMode: GameMode):
   
   val table: Table = Table()
   players.foreach(table.joinTable(_))
 
-  val currentRound = ???
+  //val currentRound = ???
 
-  val game = ???
+  //val game = ???
 
-  val freezedPoints: Int = ???
+  //val freezedPoints: Int = ???
 
-  def endRound = ???
+  //def endRound = ???
 
-  def newRound = ???
+  //def newRound = ???
 
-  def showStatistics = ???
+  //def showStatistics = ???
 
-  def checkWhoWins = ???
+  //def checkWhoWins = ???
 
-  def draw: Unit = ???
+  //def draw: Unit = ???
 
 // TODO: Check that there is not duplicating cards
 @main

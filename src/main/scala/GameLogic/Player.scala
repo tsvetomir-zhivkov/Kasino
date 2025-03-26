@@ -9,6 +9,8 @@ class Player(val name: String):
   private val collectedCards: Buffer[Card] = Buffer()
   val points: Int = 0
   val mökki: Int = 0
+  // when card is clicked on GUI, it is chosen
+  private var chosenCard: Option[Card] = None
 
   // Method that checks if particular cards can be played
   private def cardsThatCanBePlayed: Set[Card] =
@@ -39,10 +41,14 @@ class Player(val name: String):
   private def cardAndTableValue(card: Card, cardsToTake: Seq[Card]): Boolean =
     cardsToTake.map( _.getCardValue ).sum % card.getCardValue == 0
 
+  // Method that checks if all cards that player wants to take are on the table
+  private def contains(table: Table, cardsToTake: Seq[Card]) =
+    cardsToTake.forall( table.cards.contains(_) )
+    
   // TODO: throw exception
   // TODO: table.cards.containsSlice(cardsToTake) not working, should fix it
   def playCard(card: Card, cardsToTake: Seq[Card]): Boolean =
-    if isCardPlayable(card) && cardAndTableValue(card, cardsToTake)  && table.cards.containsSlice(cardsToTake) then
+    if isCardPlayable(card) && cardAndTableValue(card, cardsToTake) && contains(table, cardsToTake) then
       card.cardInCollectedCards()
       this.hand -= card
       this.collectedCards += card
@@ -69,15 +75,25 @@ class Player(val name: String):
   // Method that checks if particular card is playable
   private def isCardPlayable(card: Card): Boolean =
     this.cardsThatCanBePlayed.contains(card)
-
+  
   // collecting cards from table
   private def collectCards(cards: Seq[Card]) =
     cards.foreach(_.cardInCollectedCards())
+    println(table.cards)
     table.takeCard(cards)
+    println(table.cards)
     collectedCards ++= cards
 
   def playersHand = hand
 
   def playersCollectedCard = collectedCards
- 
+
+  def chooseCard(card: Card) =
+    chosenCard = Some(card)
+
+  def unchooseCard() =
+    chosenCard = None
+
+  def playerChosenCard = chosenCard
+
   

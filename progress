@@ -27,3 +27,14 @@ Button deal that works correctly, but the GUI does not update automatically. It'
 19.3.2025
 GUI has some functionality. I wanted to see how will the GUI work overall.
 I will make a new GUI with better view and better functions.
+
+23.3.2025
+A new GUI for two players is made.
+Some helper functions are implemented.
+
+IDEAS: a gui for creating a game, names of the players will be a must. GUI will give the user a opportunity to choose the mode and give
+  players' names.
+The idea is started
+
+26.03.2025
+---

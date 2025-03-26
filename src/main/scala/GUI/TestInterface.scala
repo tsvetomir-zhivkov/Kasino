@@ -2,11 +2,11 @@ package GUI
 
 import GameLogic.*
 import scalafx.application.JFXApp3
-import scalafx.event.ActionEvent
 import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label}
 import scalafx.scene.image.ImageView
 import scalafx.scene.layout.{FlowPane, HBox, Pane, VBox}
+import scalafx.event.ActionEvent
 
 import scala.collection.mutable.Buffer
 
@@ -96,7 +96,7 @@ object TestInterface extends JFXApp3:
       onAction = (event) =>
         println(chosenCardsFromTable.map( n => getByValue(kortit, n)).toSeq)
         println(chosenCard)
-        println(p2.playCard(getByValue(kortit, chosenCard), chosenCardsFromTable.map( n => getByValue(kortit, n)).toSeq))
+       // println(p2.playCard(getByValue(kortit, chosenCard), chosenCardsFromTable.map( n => getByValue(kortit, n))))
         println(p2.playersHand)
         updateFlowPane(flow1, player2, "player2")
         updateFlowPane(flow2, table1, "table")
