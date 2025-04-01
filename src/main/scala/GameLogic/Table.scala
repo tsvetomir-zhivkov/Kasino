@@ -31,6 +31,8 @@ class Table():
   
   def unChooseCard(card: Card) = chosenCards -= card
 
+  def chosenCardsCollected() = chosenCards.clear()
+
   def shuffleCards() = cardDeck.shuffleDeck()
   
   def putCard(card: Seq[Card]): Unit = 

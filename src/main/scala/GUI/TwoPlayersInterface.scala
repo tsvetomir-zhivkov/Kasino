@@ -7,121 +7,114 @@ import scalafx.geometry.Insets
 import scalafx.scene.Scene
 import scalafx.scene.control.Button
 import scalafx.scene.image.ImageView
-import scalafx.scene.layout.{Border, FlowPane, HBox, VBox}
+import scalafx.scene.layout.{Border, FlowPane, HBox, StackPane, VBox}
 import scalafx.scene.paint.Color.Black
 import Helper.*
 
-
+//margin = Insets(10, 200, 50, 200)
+// GUI for two players (GameMode: 1vs1)
 object TwoPlayersInterface extends JFXApp3:
-
-  //a small test
-
 
   def start() =
     stage = new JFXApp3.PrimaryStage:
       title = "Test"
-      width = 1000
-      height = 600
+      this.setMaximized(true)
 
-    // Area for player 1 (collectedCards, hand, buttons etc.)
+
+    val gameInterface = new VBox()
+    val statistics = new VBox()
+
+    // Areas for players (collectedCards, hand, buttons etc.) and table (cards etc.)
     val playerOne = new HBox()
-      // Space between FlowPane and parent
-      //margin = Insets(10, 200, 50, 200)
-    // Area for player 2 (collectedCards, hand, buttons etc.)
     val playerTwo = new HBox()
-      // Space between FlowPane and parent
-      //margin = Insets(10, 200, 50, 200)
-    //Area for table (cards etc.)
     val table = new HBox()
-      // Space between FlowPane and parent
-      //margin = Insets(10, 200, 50, 200)
-
+    gameInterface.children += (playerTwo, table, playerOne)
     // Area for players' names, statistics etc.
-    val statics = new VBox()
 
-    // player's 2 hand
-    val playerTwoCards = new FlowPane():
-      // Test
-      this.border = Border.stroke(Black)
-      // Place the cards in the center
-      this.setAlignment(Pos.CENTER)
-      this.minWidth = 700
-      // maxHeight for the cards, when card is chosen it will get bigger or highlighted
-      //this.maxHeight = 150
-      // Space between cards
-      hgap = 10
-
-    playerTwo.children += playerTwoCards
-
-    // player's 1 hand
+    // players hands, collectedCards and buttons
     val playerOneCards = new FlowPane():
       this.setAlignment(Pos.CENTER)
-      this.border = Border.stroke(Black)
       this.maxHeight = 150
       this.minWidth = 700
       // Space between cards
-      hgap = 10
+      hgap = cardGap
+    val playerOneCollectedCards = new StackPane()
 
-    playerOne.children += playerOneCards
+    val playerTwoCards = new FlowPane():
+      this.setAlignment(Pos.CENTER)
+      this.minWidth = 700
+      hgap = cardGap
+    val playerTwoCollectedCards = new StackPane()
 
-    // cards on table
+    // table (cards and deck)
+    val deck = new StackPane()
     val tableCards = new FlowPane():
       this.setAlignment(Pos.CENTER)
-      this.border = Border.stroke(Black)
-      this.maxHeight = 150
-      this.minWidth = 700
-      // Space between cards
-      hgap = 10
+      hgap = cardGap
 
-    table.children += tableCards
+    // Method that updates the players' hands and table (FlowPanels and StackPanel)
+    def update() = updateGame(game.players.toSeq, Seq(playerOneCards, playerTwoCards), Seq(playerOneCollectedCards, playerTwoCollectedCards), game.table, tableCards, deck)
 
-    // all buttons/functions that player 1 needs
     val playerOneButtons = VBox()
-    
-    // all buttons/functions that player 2 needs
     val playerTwoButtons = VBox()
 
-    // shorter method for updating the game
-    def update() = updateGame(game.players.toSeq, Seq(playerOneCards, playerTwoCards), game.table, tableCards)
 
-    // Buttons for dealing cards
+    // players' buttons name: {functionality and which player}
     val dealPOne = new Button("Deal"):
         onMouseClicked = (event) =>
           dealing(game.players.head, game.table)
           update()
+
     val dealPTwo = new Button("Deal"):
         onMouseClicked = (_) =>
           dealing(game.players.last, game.table)
           update()
-    // Buttons for placing cards
+
     val placePOne = new Button("Place card"):
         onMouseClicked = (_) =>
           placingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()))
           update()
+
     val placePTwo = new Button("Place card"):
       onMouseClicked = (_) =>
           placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()))
           update()
-    // Buttons for playing cards
+
     val playPOne = new Button("Play a card"):
       onMouseClicked = (_) =>
         playingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()))
         update()
-    val playPTwo = new Button("Play a card")
-    // Buttons for collecting cards
+
+    val playPTwo = new Button("Play a card"):
+       onMouseClicked = (_) =>
+          playingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()))
+          update()
+
     val collectPOne = new Button("Collect cards"):
       onMouseClicked = (_) =>
         collectingCards(game.players.head, game.table)
         update()
-    
+
+    val collectPTwo = new Button("Collect cards"):
+      onMouseClicked = (_) =>
+        collectingCards(game.players.last, game.table)
+        println(game.players.last.playersCollectedCard)
+        update()
+
     playerOneButtons.children += (dealPOne, playPOne, collectPOne, placePOne)
-    playerTwoButtons.children += (dealPTwo, playPTwo, placePTwo)
+    playerTwoButtons.children += (dealPTwo, playPTwo, collectPTwo, placePTwo)
     
-    playerOne.children += playerOneButtons
-    playerTwo.children += playerTwoButtons
-    
+    playerOne.children += (playerOneCollectedCards, playerOneCards, playerOneButtons)
+    playerTwo.children += (playerTwoCollectedCards, playerTwoCards, playerTwoButtons)
+    table.children += (tableCards, deck)
+
+
     val root = new VBox:
       children = Array(playerTwo, table, playerOne)
+
+    root.setStyle("-fx-background-image: url('table.jpg'); " +
+              "-fx-background-size: cover; " +
+              "-fx-background-position: center; ")
 
     val scene = Scene(parent = root)
 

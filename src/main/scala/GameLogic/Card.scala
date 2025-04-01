@@ -7,6 +7,7 @@ trait Card:
 
   override def toString: String = name
 
+  val back = getClass.getResource("/PicturesOfCards/back_of_card.png").toString
   // onTable and inHand has an effect on the value of the card
   var onTable: Boolean = false
   var inHand: Boolean = false
@@ -291,7 +292,10 @@ object aceOfSpades extends CardOfSpades:
   val url = "/PicturesOfCards/ace_of_spades.png"
   def getCardValue = if inHand then 14 else 1
 
-
+object backOfCard:
+  private val url = "/PicturesOfCards/back_of_card.png"
+  def pictureURL = getClass.getResource(url).toString
+  
 trait CardSymbol
 
 object Diamonds extends CardSymbol

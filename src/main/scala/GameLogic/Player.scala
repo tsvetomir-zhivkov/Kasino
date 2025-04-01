@@ -57,7 +57,7 @@ class Player(val name: String):
     else
       false
 
-  private def pickCard(cards: Seq[Card]) =
+  def pickCard(cards: Seq[Card]) =
     cards.foreach(_.cardInHand())
     hand ++= cards
 
@@ -73,7 +73,7 @@ class Player(val name: String):
       false
 
   // Method that checks if particular card is playable
-  private def isCardPlayable(card: Card): Boolean =
+  def isCardPlayable(card: Card): Boolean =
     this.cardsThatCanBePlayed.contains(card)
   
   // collecting cards from table
