@@ -29,12 +29,12 @@ class Player(val name: String):
       table.putCard(table.cardDeck.take(2))
 
   // deal only to players (when there are still cards on the table)
-  private def dealToPlayers(): Unit =
+  /*private def dealToPlayers(): Unit =
     for i <- 0 until 2 do
-      table.players.foreach( _.pickCard(table.cardDeck.take(2)) )
+      table.players.foreach( _.pickCard(table.cardDeck.take(2)) )*/
 
   // deal cards based on the situation
-  def deal(): Unit = if table.cards.isEmpty then dealCards() else dealToPlayers()
+  def deal(): Unit =  dealCards() 
 
   // Method that checks if the played card and the chosen card on the table have the same value
   // Player can pick for example 4 as well as the combination of 3 and A with a 4
@@ -62,15 +62,13 @@ class Player(val name: String):
     hand ++= cards
 
   // placing card on the table
-  // TODO: exception if the card is not in player's hand
-  def placeCard(card: Card): Boolean =
-    if cardsThatCanBePlayed.isEmpty then
+  def placeCard(card: Card): Unit =
+    if canPlaceCard then
       card.cardOnTable()
       this.hand -= card
       table.putCard(Seq(card))
-      true
-    else
-      false
+      
+  def canPlaceCard: Boolean = cardsThatCanBePlayed.isEmpty
 
   // Method that checks if particular card is playable
   def isCardPlayable(card: Card): Boolean =
@@ -95,5 +93,9 @@ class Player(val name: String):
     chosenCard = None
 
   def playerChosenCard = chosenCard
-
+  
+  def valueOfChosenCard =
+    chosenCard match
+      case Some(card) => card.getCardValue
+      case None => 0
   

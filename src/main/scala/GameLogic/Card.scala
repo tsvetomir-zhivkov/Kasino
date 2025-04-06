@@ -11,6 +11,7 @@ trait Card:
   // onTable and inHand has an effect on the value of the card
   var onTable: Boolean = false
   var inHand: Boolean = false
+  var mökki: Boolean = false
 
   def pictureURL = getClass.getResource(url).toString
 

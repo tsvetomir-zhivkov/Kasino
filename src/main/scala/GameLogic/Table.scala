@@ -10,15 +10,7 @@ class Table():
   def joinTable(player: Player) =
     player.table = this
     players = players :+ player
-    println(players)
-
-  // TODO: Implement, when round class is implemented
-  /*val dealer: Player =
-    if round == 1 then
-      random player
-    else
-      nextplayer*/
-  
+   
   // Cards on table
   private val cardsOnTable: Buffer[Card] = Buffer()
 
@@ -38,8 +30,7 @@ class Table():
   def putCard(card: Seq[Card]): Unit = 
     card.foreach(_.cardOnTable())
     cardsOnTable ++= card
-    
-  
+      
   // take particular cards from the table
   def takeCard(card: Seq[Card]): Unit =
     cardsOnTable --= card
@@ -47,3 +38,5 @@ class Table():
   def cards = cardsOnTable
   
   def chosenCardsByPlayer = chosenCards
+  
+  def valueOfChosenCards = chosenCards.foldLeft(0)( (a, b) => a + b.getCardValue )

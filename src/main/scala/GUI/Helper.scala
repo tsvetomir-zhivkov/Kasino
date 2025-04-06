@@ -1,9 +1,9 @@
 package GUI
 
 import scalafx.scene.image.ImageView
-import scalafx.scene.layout.{FlowPane, StackPane}
+import scalafx.scene.layout.{FlowPane, HBox, StackPane}
 import GameLogic.*
-import scalafx.geometry.Insets
+import scalafx.scene.control.{Button, Label}
 
 
 // Methods that are necessary for implementing GUI and Game Logic connection
@@ -19,6 +19,7 @@ object Helper:
     fitWidth = 100.0
     fitHeight = 139.1
     }).toMap
+
   def backImage(card: Card) =
     val back = ImageView(card.back)
     back.fitWidth = 100.0
@@ -27,9 +28,12 @@ object Helper:
 
   // The game automatically deals cards
   private def automaticDealing(players: Seq[Player], table: Table): Unit =
-    for player <- players do
-      if player.playersHand.size < 4 then
-        player.pickCard(table.cardDeck.take(1))
+    if players.forall( _.playersHand.isEmpty) && table.cards.isEmpty then
+      players.head.deal()
+    else
+      for player <- players do
+        if player.playersHand.size < 4 then
+          player.pickCard(table.cardDeck.take(1))
 
 
   // Update player's hand (images)
@@ -43,34 +47,83 @@ object Helper:
   private def tableDeck(table: Table) = table.cardDeck.deck.map( n => backImage(n) )
 
   // Updating table and player's cards after every move
-  // Player cannot choose a card from the table before playing a card
-  def updateGame(players: Seq[Player], hands: Seq[FlowPane], collectedCards: Seq[StackPane], table: Table, cardsOnTable: FlowPane, deck: StackPane) =
+  def updateGame(
+      players: Seq[Player],
+      hands: Seq[FlowPane],
+      collectedCards: Seq[StackPane],
+      placingButtons: Seq[Button],
+      playingButtons: Seq[Button],
+      collectingButtons: Seq[Button],
+      collectingInfo: Seq[HBox],
+      valueOfTableCards: Seq[Label],
+      table: Table,
+      cardsOnTable: FlowPane,
+      deck: StackPane) =
 
     automaticDealing(players, table)
 
+    // checking who is playing a card (Seq[Player], so we can check if it's empty or not)
+    val playerThatIsPLaying: Seq[Player] = players.filter( _.valueOfChosenCard != 0)
+    println(playerThatIsPLaying)
+    // Updating player's hands, collected cards and buttons
     for (player, index) <- players.zipWithIndex do
+      // clearing the previous state
       collectedCards(index).children.clear()
       hands(index).children.clear()
+      // player's hand (player's cards)
       val playerCards = playerHand(player)
+      // player's collected cards
       val playerCollectedCards = collected(player)
-      // highlight only the chosen card, the others remain same
-      playerCards.foreach( chosenCard => chosenCard.onMouseClicked = _ =>
-        if !isPlayerPlayingACard then
-          playerChooseACard(player, chosenCard, playerCards.toSeq))
+      // If player is playing a card, the 'Collect' button and info is shown
+      if playerThatIsPLaying.nonEmpty then
+        if playerThatIsPLaying.head == player then
+          showCollectData(collectingInfo(index))
+      else
+        dontShowData(collectingInfo(index))
+      // highlight a card when clicked/chosen
+      playerCards.foreach( card => card.onMouseClicked = _ =>
+        // a player can choose a card if it's player's turn and the player is not
+        // already playing a card. Additionally, the buttons depend on the card
+        if !isPlayerPlayingACard && playerTurn == player then
+          playerChooseACard(player, card, playerCards.toSeq)
+          // buttons' visibility depend on player's chosen card
+          buttonUpdate(player, placingButtons(index), playingButtons(index)))
+      // updating buttons after each move
+      buttonUpdate(player, placingButtons(index), playingButtons(index))
+      // Seting on the current state of the cards
       hands(index).children = playerCards
-      println(playerCollectedCards)
       collectedCards(index).children = playerCollectedCards
 
-    // updating the table
+
+    // Updating the cards on the table and the deck
+    // Clearing the previous state of the cards
     cardsOnTable.children.clear()
     deck.children.clear()
-    // unChoseing all cards on the table after playing/collecting/placing
+    // Unchoosing all cards on the table after playing/collecting/placing
     table.chosenCardsCollected()
+    // table's cards and deck
     val tableCardsInImages = tableCards(table)
     val deckOnTable = tableDeck(table)
-    // unChosing but visually
+    // Unchoosing all cards visually (in the GUI)
     tableCardsInImages.foreach( noChosenCard )
-    tableCardsInImages.foreach( card => card.onMouseClicked = _ => if isPlayerPlayingACard then tableChooseACard(table, card))
+    // When player is playing a card, he is able to choose the cards of the table
+    tableCardsInImages.foreach( card => card.onMouseClicked = _ =>
+      if isPlayerPlayingACard then
+        tableChooseACard(table, card)
+        if playerThatIsPLaying.nonEmpty then
+          valuesOfCards(valueOfTableCards(
+            players.indexOf(playerThatIsPLaying.head)),
+            table,
+            playerThatIsPLaying.head,
+            collectingButtons(players.indexOf(playerThatIsPLaying.head))) )
+    // calling valuesOfCards when player is playing a card
+    if isPlayerPlayingACard && playerThatIsPLaying.nonEmpty then
+      valuesOfCards(valueOfTableCards(
+            players.indexOf(playerThatIsPLaying.head)),
+            table,
+            playerThatIsPLaying.head,
+            collectingButtons(players.indexOf(playerThatIsPLaying.head)))
+    // Seting up the current state of the cards
     cardsOnTable.children = tableCardsInImages
     deck.children = deckOnTable
 
@@ -86,13 +139,13 @@ object Helper:
 
   // cards' states when chosen and when no-chosen
   private def chosenCardUp(cardImage: ImageView) =
-    cardImage.margin = Insets(0, 0, 40, 0)
+    cardImage.translateY = -20
 
   private def chosenCardDown(cardImage: ImageView) =
-    cardImage.margin = Insets(40, 0, 0, 0)
+    cardImage.translateY = 20
 
   private def noChosenCard(cardImage: ImageView) =
-    cardImage.margin = Insets(0, 0, 0, 0)
+    cardImage.translateY = 0
 
   // player dealing cards
   def dealing(player: Player, table: Table) =
@@ -102,7 +155,10 @@ object Helper:
   // player placing a card
   def placingCard(player: Player, card: Card) =
     player.placeCard(card)
+    player.unchooseCard()
+    nextTurn()
 
+  // player playing a card
   def playingCard(player: Player, card: Card) =
     if player.isCardPlayable(card) then
       playerIsPlayingACard()
@@ -111,20 +167,19 @@ object Helper:
 
   def collectingCards(player: Player, table: Table) =
     player.playCard(player.playerChosenCard.getOrElse(throw Exception()), table.chosenCardsByPlayer.toSeq)
-    println(player.playersCollectedCard)
+    player.unchooseCard()
     playerIsNotPlayingACard()
+    nextTurn()
 
-
-  // player choses a card from his hand to play
+  // player choses a card from his hand to play visually
   private def playerChooseACard(player: Player, chosenCard: ImageView, allCards: Seq[ImageView]) =
     if player.playerChosenCard == Some(getCardByImage(chosenCard)) then
       player.unchooseCard()
     else
       player.chooseCard(getCardByImage(chosenCard))
     allCards.foreach( card => highlightChosenCardByPlayer(player, card) )
-    println(player.playerChosenCard)
 
-  // Player chooses cards to take from the table when playing a card
+  // Player chooses cards to take from the table when playing a card visually
   private def tableChooseACard(table: Table, cardImage: ImageView) =
     val card = getCardByImage(cardImage)
     if table.chosenCardsByPlayer.contains(card) then
@@ -157,8 +212,48 @@ object Helper:
   // test
   val game = Game(Set(Player("Stefan"), Player("Juho")))
   game.table.shuffleCards()
+  game.table.shuffleCards()
 
- // def markChosenCards(table: Table) = if is in table and is chosen then make them bigger 
+  def playerTurn = game.turn
 
+  // updating buttons (when card is chosen, the options are shown)
+  private def buttonUpdate(player: Player, placeButton: Button, playButton: Button) =
 
+      if player == game.turn && !isPlayerPlayingACard then
+        player.playerChosenCard match
+          case Some(card) =>
+            if player.isCardPlayable(card) then
+              playButton.setDisable(false)
+            else
+              playButton.setDisable(true)
 
+            if player.canPlaceCard then
+              placeButton.setDisable(false)
+            else
+              placeButton.setDisable(true)
+
+          case None =>
+            playButton.setDisable(true)
+            placeButton.setDisable(true)
+      else
+        placeButton.setDisable(true)
+        playButton.setDisable(true)
+
+  // when playing a card, 'Collect' button is enabled
+  private def showCollectData(data: HBox) =
+    if isPlayerPlayingACard then
+      data.setVisible(true)
+    else
+      data.setVisible(false)
+
+  private def dontShowData(data: HBox) =
+    data.setVisible(false)
+
+  // showing the values of the cards of the table that are chosen by the player
+  // + the card that the player is playing
+  private def valuesOfCards(label: Label, table: Table, player: Player, collect: Button) =
+    label.text = s"${table.valueOfChosenCards}/${player.valueOfChosenCard}"
+    collect.setDisable( !(table.valueOfChosenCards % player.valueOfChosenCard == 0 && table.valueOfChosenCards != 0))
+
+  // next player to play
+  private def nextTurn() = game.nextPlayerToPlay()
