@@ -28,7 +28,8 @@ trait Card:
   def cardInCollectedCards() =
     onTable = false
     inHand = false
-
+  
+  def brush() = mökki = true
 // All cards will be implemented by objects
 
 // Diamonds

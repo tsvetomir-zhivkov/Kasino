@@ -8,7 +8,7 @@ class Round(
     val players: Set[Player]):
 
   // player's points calculator
-  def pointCalculator(player: Player): Set[Int] =
+  def pointCalculator(player: Player): Seq[Int] =
     val otherPlayers = players.filter( _ != player )
 
     val mostCard =
@@ -25,7 +25,9 @@ class Round(
     
     val aces = player.playersCollectedCard.count( _.name.contains("Ace") )
     
-    val mökit = player.playersCollectedCard.count( _.mökki == true )
+    // Player's mökit - other players' mökit
+    val mökit =
+      scala.math.max(player.playersCollectedCard.count( _.mökki == true ) - player.table.players.filter( _ != player ).map( _.playersCollectedCard.count( _.mökki == true) ).max, 0)
     
-    Set(mostCard, mostSpades, tenD, twoS, aces, mökit)
+    Seq(mostCard, mostSpades, tenD, twoS, aces, mökit)
 

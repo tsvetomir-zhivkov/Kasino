@@ -9,13 +9,15 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
   players.foreach(table.joinTable(_))
   private var currentRound = 1
   private var round = Round(currentRound, players)
-  val playersPoints: Map[Player, Buffer[Set[Int]]] = players.map( player => player -> Buffer() ).toMap
+  // each player's points of the rounds
+  val playersPoints: Map[Player, Buffer[Seq[Int]]] = players.map( player => player -> Buffer() ).toMap
   val game: Buffer[Round] = Buffer()
   private val seed = Random.setSeed(29488)
   private var playerToPlay = Random.shuffle(players).head
   
   // Reset everything 
   def endRound(): Unit =
+    players.foreach( player => println(round.pointCalculator(player)) )
     players.foreach( player => playersPoints(player).append(round.pointCalculator(player)) )
     // TODO: reset everything
     

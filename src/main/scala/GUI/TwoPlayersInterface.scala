@@ -11,6 +11,8 @@ import scalafx.scene.layout.{Background, Border, ColumnConstraints, FlowPane, Gr
 import scalafx.scene.paint.Color.Black
 import Helper.*
 import scalafx.scene.layout.Priority.Never
+import scalafx.scene.paint.Color
+import scalafx.scene.text.Font
 
 //margin = Insets(10, 200, 50, 200)
 // GUI for two players (GameMode: 1vs1)
@@ -126,6 +128,11 @@ object TwoPlayersInterface extends JFXApp3:
       hgap = cardGap
       vgap = cardGap
 
+    val numberOfDeckCards = new Label():
+      this.setFont(new Font("Times New Roman", 40))
+      this.setStyle("-fx-font-weight: regular")
+      this.setTextFill(Color.White)
+
     table.addColumn(1, tableCards)
     table.addColumn(0, deck)
 
@@ -208,7 +215,9 @@ object TwoPlayersInterface extends JFXApp3:
       Seq(playerOneCollecting, playerTwoCollecting),
       Seq(cardValueOne, cardValueTwo),
       game.table,
-      tableCards, deck)
+      tableCards,
+      deck,
+      numberOfDeckCards)
 
     // players' buttons name: {functionality and which player}
     placePOne.onMouseClicked = (_) =>

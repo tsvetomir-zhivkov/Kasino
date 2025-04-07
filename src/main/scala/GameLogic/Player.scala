@@ -47,15 +47,14 @@ class Player(val name: String):
     
   // TODO: throw exception
   // TODO: table.cards.containsSlice(cardsToTake) not working, should fix it
-  def playCard(card: Card, cardsToTake: Seq[Card]): Boolean =
-    if isCardPlayable(card) && cardAndTableValue(card, cardsToTake) && contains(table, cardsToTake) then
+  def playCard(card: Card, cardsToTake: Seq[Card]) =
+    if (isCardPlayable(card) && cardAndTableValue(card, cardsToTake) && contains(table, cardsToTake)) || isPlayerLastRound then
       card.cardInCollectedCards()
+      if table.cards.toSet == cardsToTake.toSet && !isPlayerLastRound then
+        card.brush()
       this.hand -= card
       this.collectedCards += card
       collectCards(cardsToTake)
-      true
-    else
-      false
 
   def pickCard(cards: Seq[Card]) =
     cards.foreach(_.cardInHand())
@@ -75,11 +74,9 @@ class Player(val name: String):
     this.cardsThatCanBePlayed.contains(card)
   
   // collecting cards from table
-  private def collectCards(cards: Seq[Card]) =
+  def collectCards(cards: Seq[Card]) =
     cards.foreach(_.cardInCollectedCards())
-    println(table.cards)
     table.takeCard(cards)
-    println(table.cards)
     collectedCards ++= cards
 
   def playersHand = hand
@@ -98,4 +95,10 @@ class Player(val name: String):
     chosenCard match
       case Some(card) => card.getCardValue
       case None => 0
+ 
+  def isPlayerLastRound = this.table.cardDeck.deck.isEmpty && this.table.players.filter( _ != this).forall( _.playersHand.isEmpty)
   
+  def reset() =
+    this.collectedCards.clear()
+    this.playersHand.clear()
+    this.unchooseCard()

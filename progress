@@ -47,3 +47,6 @@ some exceptions implemented to use
 
 06.04.2025
 Gui working correct, the game is playable.
+
+07.04.2025
+Game ends and resets, also points are printed. During the test only part of the cards are used

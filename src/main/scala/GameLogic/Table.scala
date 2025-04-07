@@ -40,3 +40,9 @@ class Table():
   def chosenCardsByPlayer = chosenCards
   
   def valueOfChosenCards = chosenCards.foldLeft(0)( (a, b) => a + b.getCardValue )
+  
+  // after each round the table is reset 
+  def reset() =
+    this.players.foreach( _.reset() )
+    chosenCardsCollected()
+    cardDeck.reset()
