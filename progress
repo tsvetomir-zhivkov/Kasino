@@ -50,3 +50,8 @@ Gui working correct, the game is playable.
 
 07.04.2025
 Game ends and resets, also points are printed. During the test only part of the cards are used
+
+09.04.2025
+Data is saved into a file (overwriting the file after each move)
+MainGUI works, if names given, they will be used in the game
+Statistics and other info implemented

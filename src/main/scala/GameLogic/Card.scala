@@ -34,263 +34,263 @@ trait Card:
 
 // Diamonds
 object twoOfDiamonds extends CardOfDiamonds:
-  val name = "Two of Diamonds"
+  val name = "2♢"
   val url = "/PicturesOfCards/2_of_diamonds.png"
   def getCardValue = 2
 
 object threeOfDiamonds extends CardOfDiamonds:
-  val name = "Three of Diamonds"
+  val name = "3♢"
   val url = "/PicturesOfCards/3_of_diamonds.png"
   def getCardValue = 3
 
 object fourOfDiamonds extends CardOfDiamonds:
-  val name = "Four of Diamonds"
+  val name = "4♢"
   val url = "/PicturesOfCards/4_of_diamonds.png"
   def getCardValue = 4
 
 object fiveOfDiamonds extends CardOfDiamonds:
-  val name = "Five of Diamonds"
+  val name = "5♢"
   val url = "/PicturesOfCards/5_of_diamonds.png"
   def getCardValue = 5
 
 object sixOfDiamonds extends CardOfDiamonds:
-  val name = "Six of Diamonds"
+  val name = "6♢"
   val url = "/PicturesOfCards/6_of_diamonds.png"
   def getCardValue = 6
 
 object sevenOfDiamonds extends CardOfDiamonds:
-  val name = "Seven of Diamonds"
+  val name = "7♢"
   val url = "/PicturesOfCards/7_of_diamonds.png"
   def getCardValue = 7
 
 object eightOfDiamonds extends CardOfDiamonds:
-  val name = "Eight of Diamonds"
+  val name = "8♢"
   val url = "/PicturesOfCards/8_of_diamonds.png"
   def getCardValue = 8
 
 object nineOfDiamonds extends CardOfDiamonds:
-  val name = "Nine of Diamonds"
+  val name = "9♢"
   val url = "/PicturesOfCards/9_of_diamonds.png"
   def getCardValue = 9
 
 object tenOfDiamonds extends CardOfDiamonds:
-  val name = "Ten of Diamonds"
+  val name = "10♢"
   val url = "/PicturesOfCards/10_of_diamonds.png"
   def getCardValue = if inHand then 16 else 10
 
 object jackOfDiamonds extends CardOfDiamonds:
-  val name = "Jack of Diamonds"
+  val name = "J♢"
   val url = "/PicturesOfCards/jack_of_diamonds2.png"
   def getCardValue = 11
 
 object queenOfDiamonds extends CardOfDiamonds:
-  val name = "Queen of Diamonds"
+  val name = "Q♢"
   val url = "/PicturesOfCards/queen_of_diamonds2.png"
   def getCardValue = 12
 
 object kingOfDiamonds extends CardOfDiamonds:
-  val name = "King of Diamonds"
+  val name = "K♢"
   val url = "/PicturesOfCards/king_of_diamonds2.png"
   def getCardValue = 13
 
 object aceOfDiamonds extends CardOfDiamonds:
-  val name = "Ace of Diamonds"
+  val name = "A♢"
   val url = "/PicturesOfCards/ace_of_diamonds.png"
   def getCardValue = if inHand then 14 else 1
 
 // Clubs
 object twoOfClubs extends CardOfClubs:
-  val name = "Two of Clubs"
+  val name = "2♧"
   val url = "/PicturesOfCards/2_of_clubs.png"
   def getCardValue = 2
 
 object threeOfClubs extends CardOfClubs:
-  val name = "Three of Clubs"
+  val name = "3♧"
   val url = "/PicturesOfCards/3_of_clubs.png"
   def getCardValue = 3
 
 object fourOfClubs extends CardOfClubs:
-  val name = "Four of Clubs"
+  val name = "4♧"
   val url = "/PicturesOfCards/4_of_clubs.png"
   def getCardValue = 4
 
 object fiveOfClubs extends CardOfClubs:
-  val name = "Five of Clubs"
+  val name = "5♧"
   val url = "/PicturesOfCards/5_of_clubs.png"
   def getCardValue = 5
 
 object sixOfClubs extends CardOfClubs:
-  val name = "Six of Clubs"
+  val name = "6♧"
   val url = "/PicturesOfCards/6_of_clubs.png"
   def getCardValue = 6
 
 object sevenOfClubs extends CardOfClubs:
-  val name = "Seven of Clubs"
+  val name = "7♧"
   val url = "/PicturesOfCards/7_of_clubs.png"
   def getCardValue = 7
 
 object eightOfClubs extends CardOfClubs:
-  val name = "Eight of Clubs"
+  val name = "8♧"
   val url = "/PicturesOfCards/8_of_clubs.png"
   def getCardValue = 8
 
 object nineOfClubs extends CardOfClubs:
-  val name = "Nine of Clubs"
+  val name = "9♧"
   val url = "/PicturesOfCards/9_of_clubs.png"
   def getCardValue = 9
 
 object tenOfClubs extends CardOfClubs:
-  val name = "Ten of Clubs"
+  val name = "10♧"
   val url = "/PicturesOfCards/10_of_clubs.png"
   def getCardValue = 10
 
 object jackOfClubs extends CardOfClubs:
-  val name = "Jack of Clubs"
+  val name = "J♧"
   val url = "/PicturesOfCards/jack_of_clubs2.png"
   def getCardValue = 11
 
 object queenOfClubs extends CardOfClubs:
-  val name = "Queen of Clubs"
+  val name = "Q♧"
   val url = "/PicturesOfCards/queen_of_clubs2.png"
   def getCardValue = 12
 
 object kingOfClubs extends CardOfClubs:
-  val name = "King of Clubs"
+  val name = "K♧"
   val url = "/PicturesOfCards/king_of_clubs2.png"
   def getCardValue = 13
 
 object aceOfClubs extends CardOfClubs:
-  val name = "Ace of Clubs"
+  val name = "A♧"
   val url = "/PicturesOfCards/ace_of_clubs.png"
   def getCardValue = if inHand then 14 else 1
 // Hearts
 object twoOfHearts extends CardOfHearts:
-  val name = "Two of Hearts"
+  val name = "2♡"
   val url = "/PicturesOfCards/2_of_hearts.png"
   def getCardValue = 2
 
 object threeOfHearts extends CardOfHearts:
-  val name = "Three of Hearts"
+  val name = "3♡"
   val url = "/PicturesOfCards/3_of_hearts.png"
   def getCardValue = 3
 
 object fourOfHearts extends CardOfHearts:
-  val name = "Four of Hearts"
+  val name = "4♡"
   val url = "/PicturesOfCards/4_of_hearts.png"
   def getCardValue = 4
 
 object fiveOfHearts extends CardOfHearts:
-  val name = "Five of Hearts"
+  val name = "5♡"
   val url = "/PicturesOfCards/5_of_hearts.png"
   def getCardValue = 5
 
 object sixOfHearts extends CardOfHearts:
-  val name = "Six of Hearts"
+  val name = "6♡"
   val url = "/PicturesOfCards/6_of_hearts.png"
   def getCardValue = 6
 
 object sevenOfHearts extends CardOfHearts:
-  val name = "Seven of Hearts"
+  val name = "7♡"
   val url = "/PicturesOfCards/7_of_hearts.png"
   def getCardValue = 7
 
 object eightOfHearts extends CardOfHearts:
-  val name = "Eight of Hearts"
+  val name = "8♡"
   val url = "/PicturesOfCards/8_of_hearts.png"
   def getCardValue = 8
 
 object nineOfHearts extends CardOfHearts:
-  val name = "Nine of Hearts"
+  val name = "9♡"
   val url = "/PicturesOfCards/9_of_hearts.png"
   def getCardValue = 9
 
 object tenOfHearts extends CardOfHearts:
-  val name = "Ten of Hearts"
+  val name = "10♡"
   val url = "/PicturesOfCards/10_of_hearts.png"
   def getCardValue = 10
 
 object jackOfHearts extends CardOfHearts:
-  val name = "Jack of Hearts"
+  val name = "J♡"
   val url = "/PicturesOfCards/jack_of_hearts2.png"
   def getCardValue = 11
 
 object queenOfHearts extends CardOfHearts:
-  val name = "Queen of Hearts"
+  val name = "Q♡"
   val url = "/PicturesOfCards/queen_of_hearts2.png"
   def getCardValue = 12
 
 object kingOfHearts extends CardOfHearts:
-  val name = "King of Hearts"
+  val name = "K♡"
   val url = "/PicturesOfCards/king_of_hearts2.png"
   def getCardValue = 13
 
 object aceOfHearts extends CardOfHearts:
-  val name = "Ace of Hearts"
+  val name = "A♡"
   val url = "/PicturesOfCards/ace_of_hearts.png"
   def getCardValue = if inHand then 14 else 1
 // Spades
 object twoOfSpades extends CardOfSpades:
-  val name = "Two of Spades"
+  val name = "2♤"
   val url = "/PicturesOfCards/2_of_spades.png"
   def getCardValue = if inHand then 15 else 2
 
 object threeOfSpades extends CardOfSpades:
-  val name = "Three of Spades"
+  val name = "3♤"
   val url = "/PicturesOfCards/3_of_spades.png"
   def getCardValue = 3
 
 object fourOfSpades extends CardOfSpades:
-  val name = "Four of Spades"
+  val name = "4♤"
   val url = "/PicturesOfCards/4_of_spades.png"
   def getCardValue = 4
 
 object fiveOfSpades extends CardOfSpades:
-  val name = "Five of Spades"
+  val name = "5♤"
   val url = "/PicturesOfCards/5_of_spades.png"
   def getCardValue = 5
 
 object sixOfSpades extends CardOfSpades:
-  val name = "Six of Spades"
+  val name = "6♤"
   val url = "/PicturesOfCards/6_of_spades.png"
   def getCardValue = 6
 
 object sevenOfSpades extends CardOfSpades:
-  val name = "Seven of Spades"
+  val name = "7♤"
   val url = "/PicturesOfCards/7_of_spades.png"
   def getCardValue = 7
 
 object eightOfSpades extends CardOfSpades:
-  val name = "Eight of Spades"
+  val name = "8♤"
   val url = "/PicturesOfCards/8_of_spades.png"
   def getCardValue = 8
 
 object nineOfSpades extends CardOfSpades:
-  val name = "Nine of Spades"
+  val name = "9♤"
   val url = "/PicturesOfCards/9_of_spades.png"
   def getCardValue = 9
 
 object tenOfSpades extends CardOfSpades:
-  val name = "Ten of Spades"
+  val name = "10♤"
   val url = "/PicturesOfCards/10_of_spades.png"
   def getCardValue = 10
 
 object jackOfSpades extends CardOfSpades:
-  val name = "Jack of Spades"
+  val name = "J♤"
   val url = "/PicturesOfCards/jack_of_spades2.png"
   def getCardValue = 11
 
 object queenOfSpades extends CardOfSpades:
-  val name = "Queen of Spades"
+  val name = "Q♤"
   val url = "/PicturesOfCards/queen_of_spades2.png"
   def getCardValue = 12
 
 object kingOfSpades extends CardOfSpades:
-  val name = "King of Spades"
+  val name = "K♤"
   val url = "/PicturesOfCards/king_of_spades2.png"
   def getCardValue = 13
 
 object aceOfSpades extends CardOfSpades:
-  val name = "Ace of Spades"
+  val name = "A♤"
   val url = "/PicturesOfCards/ace_of_spades.png"
   def getCardValue = if inHand then 14 else 1
 

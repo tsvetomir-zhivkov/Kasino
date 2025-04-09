@@ -4,17 +4,33 @@ import scalafx.scene.image.ImageView
 import scalafx.scene.layout.{FlowPane, HBox, StackPane}
 import GameLogic.*
 import scalafx.scene.control.{Button, Label}
+import FileWriterReader.DataSaving.*
 
 
 // Methods that are necessary for implementing GUI and Game Logic connection
 object Helper:
 
+  private var createdGame: Option[Game] = None
+  private val gameIfErrorOccurs = new Game(Set(Player("Player1"), Player("Player2")))
+
+  def game = createdGame match
+    case Some(game) => game
+    // if something happens, and error occurs, the game will start but not with the given names
+    case None => gameIfErrorOccurs
+
+  // create a game
+  def createGame(names: Seq[String]) =
+    createdGame = Some(new Game(names.map( player => new Player(player)).toSet))
+
+  // Gap between cards in the GUI
   val cardGap = 10
 
   // If player is playing a card he can choose the cards to take if this is true.
   private var isPlayerPlayingACard = false
   // Is round ended
   private var isRoundEnded = false
+  // Gap used in the statistics labels
+  val labelGap = 20
 
   // Cards as objects and their images
   val cardsAsPictures: Map[Card, ImageView] = Deck.deck.map( card => card -> new ImageView(card.pictureURL) {
@@ -65,9 +81,13 @@ object Helper:
       table: Table,
       cardsOnTable: FlowPane,
       deck: StackPane,
-      numberOfCards: Label) =
+      numberOfCards: Label,
+      playersInfo: Seq[Seq[Label]],
+      movesInfo: Seq[Label],
+      roundsInfo: Seq[Label],
+      nextRoundButton: Button) =
 
-    checkIfRoundEnds(table)
+    roundEnds(playersInfo, game, nextRoundButton)
     automaticDealing(players, table)
 
     // checking who is playing a card (Seq[Player], so we can check if it's empty or not)
@@ -94,7 +114,7 @@ object Helper:
         // a player can choose a card if it's player's turn and the player is not
         // already playing a card. Additionally, the buttons depend on the card
         if !isPlayerPlayingACard && playerTurn == player then
-          playerChooseACard(player, card, playerCards.toSeq)
+          playerChooseACard(player, card, playerCards.toSeq, movesInfo)
           // buttons' visibility depend on player's chosen card
           buttonUpdate(player, placingButtons(index), playingButtons(index), table))
       // updating buttons after each move
@@ -120,6 +140,9 @@ object Helper:
       if isPlayerPlayingACard then
         tableChooseACard(table, card)
         if playerThatIsPLaying.nonEmpty then
+          // tell in the chat the cards that are chosen from the player
+          chooseCardOnTableMove(playerThatIsPLaying.head, table, movesInfo)
+          // if player is playing a card, show the collection information
           valuesOfCards(valueOfTableCards(
             players.indexOf(playerThatIsPLaying.head)),
             table,
@@ -166,19 +189,22 @@ object Helper:
       player.deal()
 
   // player placing a card
-  def placingCard(player: Player, card: Card) =
+  def placingCard(player: Player, card: Card, allMoves: Seq[Label]) =
     player.placeCard(card)
     player.unchooseCard()
     nextTurn()
+    updateMoves(s"${player.name} is placing ${card}", allMoves)
+    createAFile(game)
 
   // player playing a card
-  def playingCard(player: Player, card: Card) =
+  def playingCard(player: Player, card: Card, allMoves: Seq[Label]) =
     if player.isCardPlayable(card) || isLastMove(player) then
       playerIsPlayingACard()
+      updateMoves(s"${player.name} is playing ${card}", allMoves)
     else
       println("Card cannot be played, because there is no corresponding value to it's value on the table")
 
-  def collectingCards(player: Player, table: Table) =
+  def collectingCards(player: Player, table: Table, allMoves: Seq[Label]) =
     player.playerChosenCard match
       case Some(card) =>
         if isLastMove(player) then
@@ -188,16 +214,23 @@ object Helper:
           (Seq(card) ++ table.chosenCardsByPlayer.toSeq).foreach( card => noChosenCard(cardsAsPictures(card)) )
           player.playCard(card, table.chosenCardsByPlayer.toSeq)
           nextTurn()
+        // updating the move chat
+        collectCardOnTableMove(player, table, allMoves)
+        // player doesn't have a chosen card
         player.unchooseCard()
         playerIsNotPlayingACard()
+        // update the file of the game
+        createAFile(game)
       case None => println("Error")
 
   // player choses a card from his hand to play visually
-  private def playerChooseACard(player: Player, chosenCard: ImageView, allCards: Seq[ImageView]) =
+  private def playerChooseACard(player: Player, chosenCard: ImageView, allCards: Seq[ImageView], movesInfo: Seq[Label]) =
     if player.playerChosenCard == Some(getCardByImage(chosenCard)) then
       player.unchooseCard()
     else
       player.chooseCard(getCardByImage(chosenCard))
+      // tell which card is chosen in chat
+      chooseCardMove(player, chosenCard, movesInfo)
     allCards.foreach( card => highlightChosenCardByPlayer(player, card) )
 
   // Player chooses cards to take from the table when playing a card visually
@@ -208,8 +241,7 @@ object Helper:
     else
       table.chooseCard(card)
     highlightChosenCardByPlayerOnTable(table, cardImage)
-    println(table.chosenCardsByPlayer)
-
+    
   // Method that highlights the chosen card that player wants to play
   private def highlightChosenCardByPlayer(player: Player, card: ImageView) =
     if Some(getCardByImage(card)) == player.playerChosenCard then
@@ -228,12 +260,6 @@ object Helper:
   // Methods for changing the state of isPlayerPlayingACard
   def playerIsPlayingACard() = isPlayerPlayingACard = true
   def playerIsNotPlayingACard() = isPlayerPlayingACard = false
-
-
-  // test
-  val game = Game(Set(Player("Stefan"), Player("Juho")))
-  game.table.shuffleCards()
-  game.table.shuffleCards()
 
   def playerTurn = game.turn
 
@@ -285,13 +311,6 @@ object Helper:
   // next player to play
   private def nextTurn() = game.nextPlayerToPlay()
 
-  private def checkIfRoundEnds(table: Table) =
-    if table.cards.isEmpty && table.cardDeck.deck.isEmpty && table.players.forall( _.playersHand.isEmpty ) then
-      println("ENDED")
-      game.endRound()
-      table.reset()
-      table.cardDeck.deck.foreach( card => noChosenCard(cardsAsPictures(card)) )
-
   // Check if it's player's last round
   private def isLastMove(player: Player) = player.isPlayerLastRound
 
@@ -302,3 +321,60 @@ object Helper:
     if player.playersHand.nonEmpty && isLastMove(player) then
       player.collectCards(player.playersHand.toSeq)
 
+  private def roundEnds(points: Seq[Seq[Label]], game: Game, nextRound: Button) =
+    if game.table.cards.isEmpty && game.table.cardDeck.deck.isEmpty && game.players.forall( _.playersHand.isEmpty ) then
+      game.endRound()
+      for (player, index) <- game.players.zipWithIndex do
+          updatePlayersPoints(points(index), player, game)
+      nextRound.setDisable(false)
+
+  // when round is played, new round may start
+  def playNextRound(game: Game, nextRound: Button) =
+    game.table.reset()
+    game.table.cardDeck.deck.foreach( card => noChosenCard(cardsAsPictures(card)) )
+    nextRound.setDisable(true)
+    isRoundEnded = false
+    
+  // info about the points of a player
+  private def roundPoints(player: Player, game: Game) =
+    game.getRound.pointCalculator(player)
+
+  // update the player's points
+  private def updatePlayersPoints(points: Seq[Label], player: Player, game: Game) =
+    points.head.text = roundPoints(player, game).head.toString
+    points(1).text = roundPoints(player, game)(1).toString
+    points(2).text = roundPoints(player, game)(2).toString
+    points(3).text = roundPoints(player, game)(3).toString
+    points(4).text = roundPoints(player, game)(4).toString
+    points(5).text = roundPoints(player, game)(5).toString
+    points.last.text = player.name + " "*10 + game.getPoints(player).toString
+
+  // update the labels of the moves
+  private def updateMoves(newMove: String, allMoves: Seq[Label]) =
+    for (move, index) <- allMoves.zipWithIndex do
+      if index < allMoves.length - 1 then
+        move.text = allMoves(index + 1).getText
+    allMoves.last.text = newMove
+
+  // when card clicked, it will show it in the chat
+  private def chooseCardMove(player: Player, card: ImageView, allMoves: Seq[Label]) =
+    updateMoves(s"${player.name} chosed ${getCardByImage(card)} from hand", allMoves)
+
+  // when cards on table clicked, it will show them in the chat
+  private def chooseCardOnTableMove(player: Player, table: Table, allMoves: Seq[Label]) =
+    var chosenCards = ""
+    for card <- table.chosenCardsByPlayer do
+      if card == table.chosenCardsByPlayer.last then
+        chosenCards += card.toString
+      else
+        chosenCards += card.toString + ", "
+    updateMoves(s"${player.name} chosed ${chosenCards} from table", allMoves)
+
+  private def collectCardOnTableMove(player: Player, table: Table, allMoves: Seq[Label]) =
+    var chosenCards = ""
+    for card <- Seq(player.playerChosenCard.get) ++ table.chosenCardsByPlayer do
+      if card == table.chosenCardsByPlayer.last then
+        chosenCards += card.toString
+      else
+        chosenCards += card.toString + ", "
+    updateMoves(s"${player.name} collected ${chosenCards} from table", allMoves)

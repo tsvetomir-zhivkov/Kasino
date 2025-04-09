@@ -25,7 +25,8 @@ object TwoPlayersInterface extends JFXApp3:
       //this.height = 700
       this.setMaximized(true)
 
-
+    val player1 = game.players.head
+    val player2 = game.players.last
 
     val root = new GridPane():
       this.columnConstraints = Seq(
@@ -38,6 +39,157 @@ object TwoPlayersInterface extends JFXApp3:
       this.rowConstraints = Seq(
         new RowConstraints())
 
+    val gameInfo = new VBox():
+      this.minWidth <== stage.width/(13/3)
+
+    // Players' info
+    val playersL = new Label("Players"):
+      this.minWidth <== stage.width/(13/3)
+      this.setAlignment(Pos.CENTER)
+      this.setStyle("-fx-font-weight: bold")
+
+    val player1L = new Label(player1.name + " "*(labelGap-player1.name.length) + player1.points.toString):
+      this.minWidth <== stage.width/(13/3)
+    val player2L = new Label(player2.name + " "*(labelGap-player2.name.length) + player2.points.toShort):
+      this.minWidth <== stage.width/(13/3)
+
+    // Round info
+    val currentRoundL = new Label("current round: Round " + game.getRound.ID.toString):
+      this.minWidth <== stage.width/(13/3)
+
+    val nextRoundButton = new Button("Next Round"):
+      this.minWidth <== stage.width/(13/3)
+      this.setDisable(true)
+
+    val lastRound = new Label("last round: Round " + scala.math.max(game.getRound.ID - 1, 1).toString):
+      this.minWidth <== stage.width/(13/3)
+
+    val rounds = Seq(currentRoundL, lastRound)
+
+    // Statistics info
+    val statisticsL = new Label("STATISTICS"):
+      this.minWidth <== stage.width/(13/3)
+      this.setAlignment(Pos.CENTER)
+      this.setStyle("-fx-font-weight: bold")
+
+    val statistics = new GridPane():
+      this.columnConstraints = Seq(
+        new ColumnConstraints(),
+        new ColumnConstraints(),
+        new ColumnConstraints())
+      this.rowConstraints = Seq(
+        new RowConstraints(),
+        new RowConstraints(),
+        new RowConstraints(),
+        new RowConstraints(),
+        new RowConstraints(),
+        new RowConstraints(),
+        new RowConstraints())
+
+    val player1NameL = new Label(player1.name)
+    val player2NameL = new Label(player2.name)
+
+    val mostCardsL = new Label("Most Cards")
+    val p1MostCardsL = new Label()
+    val p2MostCardsL = new Label()
+
+    val mostSpadesL = new Label("Most Spades")
+    val p1MostSpadesL = new Label()
+    val p2MostSpadesL = new Label()
+
+    val tenL = new Label("10 of Diamonds")
+    val p1TenL = new Label()
+    val p2TenL = new Label()
+
+    val twoL = new Label("2 of Spades")
+    val p1TwoL = new Label()
+    val p2TwoL = new Label()
+
+    val acesL = new Label("Aces")
+    val p1AcesL = new Label()
+    val p2AcesL = new Label()
+
+    val mökitL = new Label("Mökit")
+    val p1MökitL = new Label()
+    val p2MökitL = new Label()
+
+    // Used in 'update' method Seq(most cards, most spades, ten of D, two of S, aces, mökit, all points)
+    val player1Points = Seq(p1MostCardsL, p1MostSpadesL, p1TenL, p1TwoL, p1AcesL, p1MökitL, player1L)
+    val player2Points = Seq(p2MostCardsL, p2MostSpadesL, p2TenL, p2TwoL, p2AcesL, p2MökitL, player2L)
+
+    statistics.add(player1NameL, 1, 0)
+    statistics.add(player2NameL, 2, 0)
+
+    statistics.add(mostCardsL, 0, 2)
+    statistics.add(p1MostCardsL, 1, 2)
+    statistics.add(p2MostCardsL, 2, 2)
+
+    statistics.add(mostSpadesL, 0, 3)
+    statistics.add(p1MostSpadesL, 1, 3)
+    statistics.add(p2MostSpadesL, 2, 3)
+
+    statistics.add(tenL, 0, 4)
+    statistics.add(p1TenL, 1, 4)
+    statistics.add(p2TenL, 2, 4)
+
+    statistics.add(twoL, 0, 5)
+    statistics.add(p1TwoL, 1, 5)
+    statistics.add(p2TwoL, 2, 5)
+
+    statistics.add(acesL, 0, 6)
+    statistics.add(p1AcesL, 1, 6)
+    statistics.add(p2AcesL, 2, 6)
+
+    statistics.add(mökitL, 0, 7)
+    statistics.add(p1MökitL, 1, 7)
+    statistics.add(p2MökitL, 2, 7)
+
+    // Labels for information about player's moves (number tells the row)
+    val movesDuringGame = new VBox():
+      this.minWidth <== stage.width/(13/3)
+    val move1 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move2 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move3 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move4 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move5 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move6 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move7 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move8 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move9 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move10 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move11 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move12 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move13 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move14 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move15 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+    val move16 = new Label("*"):
+      this.minWidth <== stage.width/(13/3)
+
+    // used in 'update' method
+    val allMoves = Seq(move1, move2, move3, move4, move5, move6, move7, move8, move9, move10, move11, move12, move13, move14, move15, move16)
+
+    movesDuringGame.children = allMoves
+
+    gameInfo.children.addAll(playersL, player1L, player2L,
+      currentRoundL, nextRoundButton, lastRound,
+      statisticsL, statistics, movesDuringGame)
+
+    // GUI of the game
     val gameInterface = new GridPane():
       this.columnConstraints = Seq(new ColumnConstraints():
         this.prefWidth <== stage.width/1.3)
@@ -53,10 +205,7 @@ object TwoPlayersInterface extends JFXApp3:
           this.prefHeight <== stage.height/3)
 
     root.addColumn(0, gameInterface)
-
-    val statistics = new VBox()
-
-    root.addColumn(1, statistics)
+    root.addColumn(1, gameInfo)
 
     val table = new GridPane():
       this.columnConstraints = Seq(
@@ -217,55 +366,41 @@ object TwoPlayersInterface extends JFXApp3:
       game.table,
       tableCards,
       deck,
-      numberOfDeckCards)
+      numberOfDeckCards,
+      Seq(player1Points, player2Points),
+      allMoves,
+      rounds,
+      nextRoundButton)
+
+    nextRoundButton.onMouseClicked = (_) =>
+        playNextRound(game, nextRoundButton)
+        update()
 
     // players' buttons name: {functionality and which player}
     placePOne.onMouseClicked = (_) =>
-          placingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()))
+          placingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
           update()
 
     placePTwo.onMouseClicked = (_) =>
-          placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()))
+          placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
           update()
 
     playPOne.onMouseClicked = (_) =>
-          playingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()))
+          playingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
           update()
 
     playPTwo.onMouseClicked = (_) =>
-          playingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()))
+          playingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
           update()
 
     collectOne.onMouseClicked = (_) =>
-        collectingCards(game.players.head, game.table)
+        collectingCards(game.players.head, game.table, allMoves)
         update()
 
     collectTwo.onMouseClicked = (_) =>
-        collectingCards(game.players.last, game.table)
+        collectingCards(game.players.last, game.table, allMoves)
         update()
 
-
-    /*val gameInterface = new VBox()
-    val statistics = new VBox():
-      this.setStyle( "-fx-border-color: red;\n" +
-                   "-fx-border-insets: 5;\n" +
-                   "-fx-border-width: 3;\n" +
-                   "-fx-border-style: dashed;\n")
-      this.border = Border.stroke(Black)
-
-    // Method that updates the players' hands and table (FlowPanels and StackPanel)
-    def update() = updateGame(game.players.toSeq, Seq(playerOneCards, playerTwoCards), Seq(playerOneCollectedCards, playerTwoCollectedCards), Seq(placePOne, placePTwo), Seq(playPOne, playPTwo), game.table, tableCards, deck)
-
-    //def turnUpdate() = playerTurnUpdate(game.players.toSeq, Seq(Seq(placePOne, playPOne), Seq(placePTwo, playPTwo)))
-
-    /*root.setStyle("-fx-background-image: url('table.jpg'); " +
-              "-fx-background-size: cover; " +
-              "-fx-background-position: center; ")*/
-
-    val scene = Scene(parent = root)
-
-    update()
-    stage.scene = scene*/
     update()
 
     val scene = Scene(parent = root)

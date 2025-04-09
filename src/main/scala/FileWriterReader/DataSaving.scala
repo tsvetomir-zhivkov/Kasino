@@ -1,0 +1,30 @@
+package FileWriterReader
+import GameLogic.*
+
+import java.io.{File, FileWriter, PrintWriter}
+
+object DataSaving:
+
+  private val fileName = "lastGame.txt"
+
+  // creating and updating a file
+  def createAFile(game: Game) =
+    val fileWriter = new PrintWriter(new File(fileName))
+
+    for player <- game.players do
+      val playerInfo = Seq(
+        player.name, player.points.toString,
+        player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
+        player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ";" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+
+      fileWriter.write(playerInfo + "\n")
+
+    val table = game.table
+    val tableInfo = Seq(table.cards.length.toString,
+      table.cards.map( _.toString ).mkString(","),
+      table.cardDeck.deck.length.toString,
+      table.cardDeck.deck.map( _.toString ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+
+    fileWriter.write(tableInfo)
+    fileWriter.close()
+
