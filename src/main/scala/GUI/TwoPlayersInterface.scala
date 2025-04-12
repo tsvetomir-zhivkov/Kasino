@@ -48,9 +48,9 @@ object TwoPlayersInterface extends JFXApp3:
       this.setAlignment(Pos.CENTER)
       this.setStyle("-fx-font-weight: bold")
 
-    val player1L = new Label(player1.name + " "*(labelGap-player1.name.length) + player1.points.toString):
+    val player1L = new Label(player1.name + " "*(labelGap-player1.name.length) + player1.getPoints.toString):
       this.minWidth <== stage.width/(13/3)
-    val player2L = new Label(player2.name + " "*(labelGap-player2.name.length) + player2.points.toShort):
+    val player2L = new Label(player2.name + " "*(labelGap-player2.name.length) + player2.getPoints.toShort):
       this.minWidth <== stage.width/(13/3)
 
     // Round info

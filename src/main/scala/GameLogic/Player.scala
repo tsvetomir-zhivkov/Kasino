@@ -7,10 +7,13 @@ class Player(val name: String):
   var table: Table = null
   private val hand: Buffer[Card] = Buffer()
   private val collectedCards: Buffer[Card] = Buffer()
-  val points: Int = 0
-  val mökki: Int = 0
+  private var points: Int = 0
+
   // when card is clicked on GUI, it is chosen
   private var chosenCard: Option[Card] = None
+
+  // card that is drawn by the player
+  private var cardDrawn: Option[Card] = None
 
   // Method that checks if particular cards can be played
   private def cardsThatCanBePlayed: Set[Card] =
@@ -95,10 +98,20 @@ class Player(val name: String):
     chosenCard match
       case Some(card) => card.getCardValue
       case None => 0
- 
+
+  // does only that player have a card in the hand?
   def isPlayerLastRound = this.table.cardDeck.deck.isEmpty && this.table.players.filter( _ != this).forall( _.playersHand.isEmpty)
-  
+
+  // reset player's state after each round
   def reset() =
     this.collectedCards.clear()
     this.playersHand.clear()
     this.unchooseCard()
+
+  def getPoints = points
+  
+  // load player's info from 'lastGame' file
+  def loadGame(loadPoints: Int, loadHand: Seq[Card], loadCollectedCards: Seq[Card]) =
+    points = loadPoints
+    hand.appendAll(loadHand)
+    collectedCards.appendAll(loadCollectedCards)

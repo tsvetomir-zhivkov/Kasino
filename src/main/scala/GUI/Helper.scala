@@ -21,19 +21,22 @@ object Helper:
   // create a game
   def createGame(names: Seq[String]) =
     createdGame = Some(new Game(names.map( player => new Player(player)).toSet))
+    game
 
   // Gap between cards in the GUI
   val cardGap = 10
-
+  
+  // Gap used in the statistics labels
+  val labelGap = 20
+  
   // If player is playing a card he can choose the cards to take if this is true.
   private var isPlayerPlayingACard = false
   // Is round ended
   private var isRoundEnded = false
-  // Gap used in the statistics labels
-  val labelGap = 20
-
+  
+  
   // Cards as objects and their images
-  val cardsAsPictures: Map[Card, ImageView] = Deck.deck.map( card => card -> new ImageView(card.pictureURL) {
+  val cardsAsPictures: Map[Card, ImageView] = game.table.cardDeck.deck.map( card => card -> new ImageView(card.pictureURL) {
     fitWidth = 100.0
     fitHeight = 139.1
     }).toMap
@@ -47,6 +50,7 @@ object Helper:
   // The game automatically deals cards
   private def automaticDealing(players: Seq[Player], table: Table): Unit =
     if players.forall( _.playersHand.isEmpty) && table.cards.isEmpty then
+      table.shuffleCards()
       players.head.deal()
     else
       for player <- players do

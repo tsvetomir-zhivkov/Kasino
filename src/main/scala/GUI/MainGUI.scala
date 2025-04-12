@@ -1,10 +1,20 @@
 package GUI
 
+import FileWriterReader.{DataReading, DataSaving}
 import scalafx.application.JFXApp3
 import scalafx.scene.Scene
-import scalafx.scene.control.{Button, Label, TextField}
-import scalafx.scene.layout.VBox
+import scalafx.scene.control.{Button, ChoiceBox, Label, TextField}
+import scalafx.scene.layout.{Border, HBox, VBox}
 import Helper.*
+import javafx.geometry.Pos
+import javafx.scene.layout.Background
+import scalafx.collections.ObservableBuffer
+import scalafx.scene.paint.Color.White
+import scalafx.scene.text.Font
+import scalafx.stage.{Stage, StageStyle}
+import scalafx.stage.StageStyle.Undecorated
+
+import java.io.File
 
 object MainGUI extends JFXApp3:
 
@@ -14,34 +24,159 @@ object MainGUI extends JFXApp3:
       width = 500
       height = 300
 
-    val root = new VBox()
+    // Main Scene
+    val startScene = new VBox():
+      this.spacing = 5.0
+      this.setAlignment(Pos.CENTER)
 
-    val startAGame = new Button("Start a new game")
-    val credits = new Button("Credits")
-
-    val twoVsTwo = new Button("2vs2")
-    val threeVsThree = new Button("3vs3")
-    val vsBot = new Button("1vsBot")
-
-    val txt1 = TextField()
-    val txt2 = TextField()
-
-    val createGame = new Button("create"):
+    val closeGame1 = new Button("CLOSE"):
+      this.font = Font.font("Times New Roman", 14)
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
       this.onMouseClicked = (_) =>
-        Helper.createGame(Seq(txt1.getText, txt2.getText))
-        println("HO")
+        stage.close()
+
+    val closeGame2 = new Button("CLOSE"):
+      this.font = Font.font("Times New Roman", 12)
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.onMouseClicked = (_) =>
+        stage.close()
+
+    val startGameB = new Button("START A NEW GAME"):
+      this.setBorder(Border.stroke(White))
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.font = Font.font("Times New Roman", 16)
+    startScene.children.addAll(startGameB, closeGame1)
+
+    // Scene when user choses game mode
+    val gameModeInterface = new HBox()
+
+    val playersInfo = new VBox():
+      this.minWidth <== stage.width*0.8
+      this.setAlignment(Pos.CENTER)
+      this.setSpacing(5.0)
+
+    val labels = new VBox():
+      this.minWidth <== stage.width/8
+      this.setAlignment(Pos.CENTER)
+      this.setSpacing(5.0)
+
+    val player1L = new Label("Player1"):
+      this.setStyle("-fx-text-fill: white")
+    val player1Name = new TextField()
+
+    val player2L = new Label("Player2"):
+      this.setStyle("-fx-text-fill: white")
+    val player2Name = new TextField()
+
+    val player3L = new Label("Player3"):
+      this.setStyle("-fx-text-fill: white")
+    val player3Name = new TextField()
+
+    val gameMode = new ChoiceBox[String](ObservableBuffer("1 VS 1", "1 VS 1 VS 1", "1 VS BOT")):
+      this.value = "1 VS 1"
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+
+    val buttons = new HBox():
+      this.setAlignment(Pos.CENTER)
+      this.spacing = 10.0
+
+    val createGame = new Button("CREATE"):
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.font = Font.font("Times New Roman", 14)
+      this.onMouseClicked = (_) =>
+        Helper.createGame(Seq(player1Name.getText, player2Name.getText))
         TwoPlayersInterface.start()
 
-    twoVsTwo.onMouseClicked = (event) =>
-      root.children -= (twoVsTwo, threeVsThree, vsBot)
-      root.children += (Label("Player1 name"),txt1, Label("Player2 name"), txt2, createGame )
+    buttons.children = Seq(createGame, closeGame2)
 
-    startAGame.onMouseClicked = (event) =>
-        root.children -= startAGame
-        root.children += (twoVsTwo, threeVsThree, vsBot)
+    gameMode.value.onChange{(_, _, value) =>
+      value match
+        case "1 VS 1" =>
+          playersInfo.children = Seq(gameMode, player1Name, player2Name, buttons)
+          labels.children = Seq(player1L, player2L)
+        case "1 VS 1 VS 1" =>
+          playersInfo.children = Seq(gameMode, player1Name, player2Name, player3Name, buttons)
+          labels.children = Seq(player1L, player2L, player3L)
+        case "1 VS BOT" =>
+          playersInfo.children = Seq(gameMode, player1Name, buttons)
+          labels.children = Seq(player1L)
+    }
 
+    // textBoxes, choiceBox and button
+    playersInfo.children = Seq(gameMode, player1Name, player2Name, buttons)
+    // labels
+    labels.children = Seq(player1L, player2L)
+    // scene
+    gameModeInterface.children = Seq(labels, playersInfo)
 
-    root.children += startAGame
+    // Buttons' functions
+    startGameB.onMouseClicked = (_) =>
+      try
+        val file = new File(DataSaving.fileName)
+        if file.exists() && file.length() > 0 then
+          loadLastGame(file)
+        else
+          stage.scene = Scene(parent = gameModeInterface)
+      catch
+        case e => println("error with reading the file")
 
-    val scene = Scene(parent = root)
+    // Background picture
+    gameModeInterface.setStyle(
+       "-fx-background-image: url('background.jpg');" +
+      "-fx-background-size: cover;" +
+      "-fx-background-position: center center;")
+
+    startScene.setStyle(
+      "-fx-background-image: url('background.jpg');" +
+      "-fx-background-size: cover;" +
+      "-fx-background-position: center center;")
+
+    stage.initStyle(StageStyle.Undecorated)
+
+    val scene = Scene(parent = startScene)
     stage.scene = scene
+
+  // asking if the user wants to continue the previous game
+  private def loadLastGame(file: File) =
+
+    val loadStage = new Stage
+
+    val lScene = new VBox():
+      this.setAlignment(Pos.CENTER)
+      this.spacing = 10.0
+
+    val label1 = new Label("GAME FOUND"):
+      this.font = Font.font("Times New Romans", 25)
+      this.setStyle("-fx-text-fill: black" + "-fx-font-weight: bold;")
+
+    val label2 = new Label("Do you want to continue your game?"):
+      this.font = Font.font("Times New Romans", 16)
+      this.setStyle("-fx-text-fill: black")
+
+    val buttons = new HBox():
+      this.setAlignment(Pos.CENTER)
+      this.spacing = 10.0
+
+    val yes = new Button("YES"):
+      this.font = Font.font("Times New Romans", 14)
+      this.setStyle("-fx-text-fill: black")
+      this.onMouseClicked = (_) =>
+        DataReading.loadGame()
+        TwoPlayersInterface.start()
+        loadStage.close()
+
+    val no = new Button("NO"):
+      this.font = Font.font("Times New Romans", 14)
+      this.setStyle("-fx-text-fill: black")
+      this.onMouseClicked = (_) =>
+        file.delete()
+        loadStage.close()
+
+    buttons.children.addAll(yes, no)
+    lScene.children.addAll(label1, label2, buttons)
+
+    val scene = new Scene(parent = lScene, 300, 150)
+    loadStage.initStyle(StageStyle.Undecorated)
+
+    loadStage.scene = scene
+    loadStage.show()

@@ -3,9 +3,9 @@ package GameLogic
 import scala.collection.mutable.Buffer
 import scala.util.Random
 
-object Deck:
+class Deck:
 
-  private val allCards = Buffer[Card](twoOfDiamonds, threeOfDiamonds, fourOfDiamonds, fiveOfDiamonds,
+  val allCards = Buffer[Card](twoOfDiamonds, threeOfDiamonds, fourOfDiamonds, fiveOfDiamonds,
     sixOfDiamonds, sevenOfDiamonds, eightOfDiamonds, nineOfDiamonds, tenOfDiamonds, jackOfDiamonds,
     queenOfDiamonds, kingOfDiamonds, aceOfDiamonds, twoOfClubs, threeOfClubs, fourOfClubs, fiveOfClubs,
     sixOfClubs, sevenOfClubs, eightOfClubs, nineOfClubs, tenOfClubs, jackOfClubs, queenOfClubs, kingOfClubs,
@@ -16,20 +16,32 @@ object Deck:
 
   private var cards = allCards.clone()
 
-  def shuffleDeck(): Unit = cards = Random.shuffle(cards)
+  def shuffleDeck(): Unit =
+    Random.setSeed(System.nanoTime())
+    val shuffledCards: Buffer[Card] = Buffer()
+    while cards.nonEmpty do
+      val chosenCard = cards(Random.nextInt(cards.length))
+      val indexOfChosenCard = cards.indexOf(chosenCard)
+      cards.remove(indexOfChosenCard)
+      shuffledCards.append(chosenCard)
+    cards = shuffledCards
 
-    override def toString: String =
+  override def toString: String =
       var result = ""
       for i <- cards do
         result += i.toString + "\n"
       result
 
-    def deck = cards
+  def deck = cards
 
-    def take(n: Int) =
+  def take(n: Int) =
       val card = cards.take(n)
       cards = cards.drop(n)
       card.toSeq
 
-    def reset() = cards = allCards.clone()
+  def reset() = cards = allCards.clone()
+
+  //load the deck from the last game
+  def loadDeck(loadCards: Seq[Card]) =
+    cards = loadCards.toBuffer
 

@@ -1,4 +1,4 @@
-package GUI
+/*package GUI
 
 import GameLogic.*
 import scalafx.application.JFXApp3
@@ -42,7 +42,7 @@ object TestInterface extends JFXApp3:
     table.shuffleCards()
     table.shuffleCards()
 
-    val kortit: Map[Card,ImageView] = Deck.deck.map( card => card -> new ImageView(card.pictureURL) {
+    val kortit: Map[Card,ImageView] = game.table.cardDeck.deck.map( card => card -> new ImageView(card.pictureURL) {
       fitWidth = 100.0
       fitHeight = 100.0
       onMousePressed = (event) =>
@@ -121,4 +121,4 @@ object TestInterface extends JFXApp3:
     val scene = Scene(parent = root)
 
     stage.scene = scene
-
+*/

@@ -1,0 +1,41 @@
+package FileWriterReader
+import GameLogic.*
+
+import java.io.*
+import scala.collection.mutable.Buffer
+import GUI.Helper.*
+
+object DataReading:
+  
+  private val fileName = DataSaving.fileName
+  
+  def loadGame() =
+    // TODO: All exceptions
+
+    val gameReader = FileReader(fileName)
+
+    val lineReader = BufferedReader(gameReader)
+
+    val playerNames: Buffer[String] = Buffer()
+    val playerInfo: Buffer[String] = Buffer()
+    val tableInfo: Buffer[String] = Buffer()
+
+    var line = lineReader.readLine()
+
+    while line != null do
+      val info = line.split(",")
+
+      if info.head == "P" then
+
+        playerNames.append(info(1))
+        playerInfo.append(info.drop(2).mkString(","))
+
+      else if info.head == "T" then
+
+        tableInfo.append(info.drop(1).mkString(","))
+
+      line = lineReader.readLine()
+
+    val game = createGame(playerNames.toSeq)
+    game.loadGame(playerInfo.toSeq, tableInfo.toSeq)
+

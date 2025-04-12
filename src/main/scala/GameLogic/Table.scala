@@ -17,7 +17,7 @@ class Table():
   // Cards on table chosen by the player so he can check if he can take particular combinations of cards
   private val chosenCards: Buffer[Card] = Buffer()
 
-  val cardDeck = Deck
+  val cardDeck = new Deck()
 
   def chooseCard(card: Card) = chosenCards += card
   
@@ -46,3 +46,7 @@ class Table():
     this.players.foreach( _.reset() )
     chosenCardsCollected()
     cardDeck.reset()
+  
+  def loadTable(loadCardsOnTable: Seq[Card], loadDeck: Seq[Card]) =
+    cards.appendAll(loadCardsOnTable)
+    cardDeck.loadDeck(loadDeck)

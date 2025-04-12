@@ -23,7 +23,7 @@ class Round(
     val tenD = if player.playersCollectedCard.contains(tenOfDiamonds) then 2 else 0
     val twoS = if player.playersCollectedCard.contains(twoOfSpades) then 1 else 0
     
-    val aces = player.playersCollectedCard.count( _.name.contains("Ace") )
+    val aces = player.playersCollectedCard.count( _.name.contains("A") )
     
     // Player's mökit - other players' mökit
     val mökit =

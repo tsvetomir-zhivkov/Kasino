@@ -297,7 +297,8 @@ object aceOfSpades extends CardOfSpades:
 object backOfCard:
   private val url = "/PicturesOfCards/back_of_card.png"
   def pictureURL = getClass.getResource(url).toString
-  
+
+
 trait CardSymbol
 
 object Diamonds extends CardSymbol
@@ -307,6 +308,7 @@ object Clubs extends CardSymbol
 object Hearts extends CardSymbol
 
 object Spades extends CardSymbol
+
 
 trait CardOfDiamonds extends Card:
   val symbol = Diamonds

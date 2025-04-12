@@ -55,3 +55,6 @@ Game ends and resets, also points are printed. During the test only part of the 
 Data is saved into a file (overwriting the file after each move)
 MainGUI works, if names given, they will be used in the game
 Statistics and other info implemented
+
+Today:
+Game is playable, we have also better GUI. Data saving and reading is working. User can continue a previous game

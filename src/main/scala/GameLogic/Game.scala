@@ -38,15 +38,78 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
 
   // get player's points
   def getPoints(player: Player) =
-    println(playersPoints)
     playersPoints(player).flatten.sum
 
-//val freezedPoints: Int = ???
+  // find card by its name
+  private def stringToCard(cardName: String): Card =
+    val card = table.cardDeck.allCards.filter( _.name == cardName ).headOption
+    card.getOrElse(throw Exception())
 
-  //def showStatistics = ???
+  // load last game from file
+  def loadGame(playersInfo: Seq[String], tableInfo: Seq[String]) =
 
-  //def checkWhoWins = ???
+    try
+      // players
+      for (playerInfo, index) <- playersInfo.zipWithIndex do
+        var info = playerInfo.split(",")
 
-  //def draw: Unit = ???
+        val points = info.head.toInt
+        info = info.drop(1)
 
+        val howManyCardsInHand = info.head.toInt
+        info = info.drop(1)
+
+        // player's hand (string)
+        val pHandS = info.take(howManyCardsInHand)
+        info = info.drop(howManyCardsInHand)
+
+        // player's hand (card)
+        val pHandC = pHandS.map(stringToCard(_))
+        pHandC.foreach( _.cardInHand() )
+
+        val howManyCC = info.head.toInt
+        info = info.drop(1)
+
+        // player's collected cards + mökit (string)
+        val pCCAndM = info.take(howManyCC).flatMap( _.split(":") )
+        // player's collected cards (card)
+        val pCCC: Buffer[Card] = Buffer()
+
+        var startIndex = 0
+        while startIndex != pCCAndM.length do
+          val collectedCard = stringToCard(pCCAndM(startIndex))
+          startIndex += 1
+          if pCCAndM(startIndex) == "true" then
+            collectedCard.brush()
+          pCCC.append(collectedCard)
+          startIndex += 1
+
+        // laod player's cards
+        this.players.toSeq(index).loadGame(points, pHandC, pCCC.toSeq)
+
+
+      // table
+      if tableInfo.length > 1 || tableInfo.length < 0 then
+        throw Exception()
+
+      var infoT = tableInfo.head.split(",")
+
+      val playerTurn = infoT.head
+      infoT = infoT.drop(1)
+
+      val howManyCardOnTable = infoT.head.toInt
+      infoT = infoT.drop(1)
+
+      val cardsOnTable = infoT.take(howManyCardOnTable).map( stringToCard(_) )
+      infoT = infoT.drop(howManyCardOnTable)
+
+      val howManyDeck = infoT.head.toInt
+      infoT = infoT.drop(1)
+
+      val deck = infoT.take(howManyDeck).map( stringToCard(_) )
+
+      this.table.loadTable(cardsOnTable, deck)
+
+    catch
+      case e => println("Error: Broken File")
 
