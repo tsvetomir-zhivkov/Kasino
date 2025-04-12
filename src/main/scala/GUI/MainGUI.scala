@@ -31,19 +31,19 @@ object MainGUI extends JFXApp3:
 
     val closeGame1 = new Button("CLOSE"):
       this.font = Font.font("Times New Roman", 14)
-      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
       this.onMouseClicked = (_) =>
         stage.close()
 
     val closeGame2 = new Button("CLOSE"):
       this.font = Font.font("Times New Roman", 12)
-      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
       this.onMouseClicked = (_) =>
         stage.close()
 
     val startGameB = new Button("START A NEW GAME"):
       this.setBorder(Border.stroke(White))
-      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
       this.font = Font.font("Times New Roman", 16)
     startScene.children.addAll(startGameB, closeGame1)
 
@@ -61,27 +61,27 @@ object MainGUI extends JFXApp3:
       this.setSpacing(5.0)
 
     val player1L = new Label("Player1"):
-      this.setStyle("-fx-text-fill: white")
+      this.setStyle("-fx-text-fill: white;")
     val player1Name = new TextField()
 
     val player2L = new Label("Player2"):
-      this.setStyle("-fx-text-fill: white")
+      this.setStyle("-fx-text-fill: white;")
     val player2Name = new TextField()
 
     val player3L = new Label("Player3"):
-      this.setStyle("-fx-text-fill: white")
+      this.setStyle("-fx-text-fill: white;")
     val player3Name = new TextField()
 
     val gameMode = new ChoiceBox[String](ObservableBuffer("1 VS 1", "1 VS 1 VS 1", "1 VS BOT")):
       this.value = "1 VS 1"
-      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
 
     val buttons = new HBox():
       this.setAlignment(Pos.CENTER)
       this.spacing = 10.0
 
     val createGame = new Button("CREATE"):
-      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black")
+      this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
       this.font = Font.font("Times New Roman", 14)
       this.onMouseClicked = (_) =>
         Helper.createGame(Seq(player1Name.getText, player2Name.getText))
@@ -147,11 +147,11 @@ object MainGUI extends JFXApp3:
 
     val label1 = new Label("GAME FOUND"):
       this.font = Font.font("Times New Romans", 25)
-      this.setStyle("-fx-text-fill: black" + "-fx-font-weight: bold;")
+      this.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;")
 
     val label2 = new Label("Do you want to continue your game?"):
       this.font = Font.font("Times New Romans", 16)
-      this.setStyle("-fx-text-fill: black")
+      this.setStyle("-fx-text-fill: black;")
 
     val buttons = new HBox():
       this.setAlignment(Pos.CENTER)
@@ -159,7 +159,7 @@ object MainGUI extends JFXApp3:
 
     val yes = new Button("YES"):
       this.font = Font.font("Times New Romans", 14)
-      this.setStyle("-fx-text-fill: black")
+      this.setStyle("-fx-text-fill: black;")
       this.onMouseClicked = (_) =>
         DataReading.loadGame()
         TwoPlayersInterface.start()
@@ -167,7 +167,7 @@ object MainGUI extends JFXApp3:
 
     val no = new Button("NO"):
       this.font = Font.font("Times New Romans", 14)
-      this.setStyle("-fx-text-fill: black")
+      this.setStyle("-fx-text-fill: black;")
       this.onMouseClicked = (_) =>
         file.delete()
         loadStage.close()
