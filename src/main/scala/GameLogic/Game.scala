@@ -4,26 +4,26 @@ import scala.collection.mutable.Buffer
 import scala.util.Random
 
 class Game(val players: Set[Player]): //val gameMode: GameMode):
-  
+
   val table: Table = Table()
   players.foreach(table.joinTable(_))
+  val pointsToWin = 2
   
   private var currentRound = 1
   private var round = Round(currentRound, players)
   
   // each player's points of the rounds
-  private val playersPoints: Map[Player, Buffer[Seq[Int]]] = players.map( player => player -> Buffer() ).toMap
+  private var playersPoints: Map[Player, Buffer[Seq[Int]]] = players.map( player => player -> Buffer() ).toMap
   val game: Buffer[Round] = Buffer()
   private val seed = Random.setSeed(29488)
   private var playerToPlay = Random.shuffle(players).head
   
   // Reset everything 
   def endRound(): Unit =
-    players.foreach( player => println(round.pointCalculator(player)) )
     players.foreach( player => playersPoints(player).append(round.pointCalculator(player)) )
-    // TODO: reset everything
-    
+
   def newRound(): Unit =
+    table.reset()
     currentRound += 1
     round = Round(currentRound, players)
 
@@ -39,6 +39,13 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
   // get player's points
   def getPoints(player: Player) =
     playersPoints(player).flatten.sum
+
+  // reset game
+  def reset() =
+    table.reset()
+    currentRound = 1
+    playersPoints = players.map( player => player -> Buffer() ).toMap
+    players.foreach( _.pointsToZero() )
 
   // find card by its name
   private def stringToCard(cardName: String): Card =
@@ -87,7 +94,6 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
         // laod player's cards
         this.players.toSeq(index).loadGame(points, pHandC, pCCC.toSeq)
 
-
       // table
       if tableInfo.length > 1 || tableInfo.length < 0 then
         throw Exception()
@@ -96,6 +102,8 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
 
       val playerTurn = infoT.head
       infoT = infoT.drop(1)
+
+      playerToPlay = this.players.filter( _.name == playerTurn ).head
 
       val howManyCardOnTable = infoT.head.toInt
       infoT = infoT.drop(1)
@@ -111,5 +119,14 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
       this.table.loadTable(cardsOnTable, deck)
 
     catch
-      case e => println("Error: Broken File")
+      case e => throw Error("Game file is broken")
 
+
+  def isThereAWinner: Seq[Player] =
+    val playersAndPoints = players.toSeq.zip(players.toSeq.map(getPoints(_)))
+    println(playersAndPoints)
+    val winner = playersAndPoints.filter( (player, points) => points >= pointsToWin && points == playersAndPoints.maxBy(_._2)._2)
+    if winner.isEmpty then
+      Seq()
+    else
+      winner.map( (player, points) => player).toSeq

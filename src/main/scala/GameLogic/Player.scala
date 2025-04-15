@@ -115,3 +115,7 @@ class Player(val name: String):
     points = loadPoints
     hand.appendAll(loadHand)
     collectedCards.appendAll(loadCollectedCards)
+  
+  //def addPoints(pointsFromGame: Int) = points += pointsFromGame
+  
+  def pointsToZero() = points = 0

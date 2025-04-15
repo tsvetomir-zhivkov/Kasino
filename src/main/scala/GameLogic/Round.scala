@@ -29,5 +29,6 @@ class Round(
     val mökit =
       scala.math.max(player.playersCollectedCard.count( _.mökki == true ) - player.table.players.filter( _ != player ).map( _.playersCollectedCard.count( _.mökki == true) ).max, 0)
     
-    Seq(mostCard, mostSpades, tenD, twoS, aces, mökit)
+    val points = Seq(mostCard, mostSpades, tenD, twoS, aces, mökit)
+    points
 

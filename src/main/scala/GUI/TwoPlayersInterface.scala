@@ -1,7 +1,8 @@
 package GUI
 
+import FileWriterReader.DataSaving
 import GameLogic.*
-import javafx.geometry.Pos
+import javafx.geometry.{HPos, Pos}
 import scalafx.application.JFXApp3
 import scalafx.geometry.Insets
 import scalafx.scene.Scene
@@ -13,397 +14,715 @@ import Helper.*
 import scalafx.scene.layout.Priority.Never
 import scalafx.scene.paint.Color
 import scalafx.scene.text.Font
+import scalafx.stage.{Stage, StageStyle}
 
 //margin = Insets(10, 200, 50, 200)
 // GUI for two players (GameMode: 1vs1)
 object TwoPlayersInterface extends JFXApp3:
 
   def start() =
-    stage = new JFXApp3.PrimaryStage:
-      title = "Test"
-      //this.width = 1300
-      //this.height = 700
-      this.setMaximized(true)
+    try
+      stage = new JFXApp3.PrimaryStage:
+        title = "Test"
+        //this.width = 1300
+        //this.height = 700
+        this.setMaximized(true)
 
-    val player1 = game.players.head
-    val player2 = game.players.last
+      val player1 = game.players.head
+      val player2 = game.players.last
 
-    val root = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints():
-          this.hgrow = Never
-          this.prefWidth <== stage.width/1.3,
-        new ColumnConstraints():
-          this.hgrow = Never
-          this.prefWidth <== stage.width/(13/3))
-      this.rowConstraints = Seq(
-        new RowConstraints())
+      val root = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.hgrow = Never
+            this.prefWidth <== stage.width/1.3,
+          new ColumnConstraints():
+            this.hgrow = Never
+            this.prefWidth <== stage.width/(13/3))
+        this.rowConstraints = Seq(
+          new RowConstraints())
 
-    val gameInfo = new VBox():
-      this.minWidth <== stage.width/(13/3)
+      val gameInfo = new VBox():
+        this.spacing = 10
+        this.setStyle("-fx-background-color: rgba(255, 255, 255, 0.8);")
+        this.minWidth <== stage.width/(13/3)
 
-    // Players' info
-    val playersL = new Label("Players"):
-      this.minWidth <== stage.width/(13/3)
-      this.setAlignment(Pos.CENTER)
-      this.setStyle("-fx-font-weight: bold")
+      // Players' info
+      val playersL = new Label("PLAYERS"):
+        this.margin = Insets(10,0,0,0)
+        this.font = Font.font("Times New Roman", 20)
+        this.minWidth <== stage.width/(13/3)
+        this.setAlignment(Pos.CENTER)
+        this.setStyle("-fx-font-weight: bold;")
 
-    val player1L = new Label(player1.name + " "*(labelGap-player1.name.length) + player1.getPoints.toString):
-      this.minWidth <== stage.width/(13/3)
-    val player2L = new Label(player2.name + " "*(labelGap-player2.name.length) + player2.getPoints.toShort):
-      this.minWidth <== stage.width/(13/3)
-
-    // Round info
-    val currentRoundL = new Label("current round: Round " + game.getRound.ID.toString):
-      this.minWidth <== stage.width/(13/3)
-
-    val nextRoundButton = new Button("Next Round"):
-      this.minWidth <== stage.width/(13/3)
-      this.setDisable(true)
-
-    val lastRound = new Label("last round: Round " + scala.math.max(game.getRound.ID - 1, 1).toString):
-      this.minWidth <== stage.width/(13/3)
-
-    val rounds = Seq(currentRoundL, lastRound)
-
-    // Statistics info
-    val statisticsL = new Label("STATISTICS"):
-      this.minWidth <== stage.width/(13/3)
-      this.setAlignment(Pos.CENTER)
-      this.setStyle("-fx-font-weight: bold")
-
-    val statistics = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints(),
-        new ColumnConstraints(),
-        new ColumnConstraints())
-      this.rowConstraints = Seq(
-        new RowConstraints(),
-        new RowConstraints(),
-        new RowConstraints(),
-        new RowConstraints(),
-        new RowConstraints(),
-        new RowConstraints(),
-        new RowConstraints())
-
-    val player1NameL = new Label(player1.name)
-    val player2NameL = new Label(player2.name)
-
-    val mostCardsL = new Label("Most Cards")
-    val p1MostCardsL = new Label()
-    val p2MostCardsL = new Label()
-
-    val mostSpadesL = new Label("Most Spades")
-    val p1MostSpadesL = new Label()
-    val p2MostSpadesL = new Label()
-
-    val tenL = new Label("10 of Diamonds")
-    val p1TenL = new Label()
-    val p2TenL = new Label()
-
-    val twoL = new Label("2 of Spades")
-    val p1TwoL = new Label()
-    val p2TwoL = new Label()
-
-    val acesL = new Label("Aces")
-    val p1AcesL = new Label()
-    val p2AcesL = new Label()
-
-    val mökitL = new Label("Mökit")
-    val p1MökitL = new Label()
-    val p2MökitL = new Label()
-
-    // Used in 'update' method Seq(most cards, most spades, ten of D, two of S, aces, mökit, all points)
-    val player1Points = Seq(p1MostCardsL, p1MostSpadesL, p1TenL, p1TwoL, p1AcesL, p1MökitL, player1L)
-    val player2Points = Seq(p2MostCardsL, p2MostSpadesL, p2TenL, p2TwoL, p2AcesL, p2MökitL, player2L)
-
-    statistics.add(player1NameL, 1, 0)
-    statistics.add(player2NameL, 2, 0)
-
-    statistics.add(mostCardsL, 0, 2)
-    statistics.add(p1MostCardsL, 1, 2)
-    statistics.add(p2MostCardsL, 2, 2)
-
-    statistics.add(mostSpadesL, 0, 3)
-    statistics.add(p1MostSpadesL, 1, 3)
-    statistics.add(p2MostSpadesL, 2, 3)
-
-    statistics.add(tenL, 0, 4)
-    statistics.add(p1TenL, 1, 4)
-    statistics.add(p2TenL, 2, 4)
-
-    statistics.add(twoL, 0, 5)
-    statistics.add(p1TwoL, 1, 5)
-    statistics.add(p2TwoL, 2, 5)
-
-    statistics.add(acesL, 0, 6)
-    statistics.add(p1AcesL, 1, 6)
-    statistics.add(p2AcesL, 2, 6)
-
-    statistics.add(mökitL, 0, 7)
-    statistics.add(p1MökitL, 1, 7)
-    statistics.add(p2MökitL, 2, 7)
-
-    // Labels for information about player's moves (number tells the row)
-    val movesDuringGame = new VBox():
-      this.minWidth <== stage.width/(13/3)
-    val move1 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move2 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move3 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move4 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move5 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move6 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move7 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move8 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move9 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move10 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move11 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move12 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move13 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move14 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move15 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-    val move16 = new Label("*"):
-      this.minWidth <== stage.width/(13/3)
-
-    // used in 'update' method
-    val allMoves = Seq(move1, move2, move3, move4, move5, move6, move7, move8, move9, move10, move11, move12, move13, move14, move15, move16)
-
-    movesDuringGame.children = allMoves
-
-    gameInfo.children.addAll(playersL, player1L, player2L,
-      currentRoundL, nextRoundButton, lastRound,
-      statisticsL, statistics, movesDuringGame)
-
-    // GUI of the game
-    val gameInterface = new GridPane():
-      this.columnConstraints = Seq(new ColumnConstraints():
-        this.prefWidth <== stage.width/1.3)
-      this.rowConstraints = Seq(
-        new RowConstraints():
-          this.vgrow = Never
-          this.prefHeight <== stage.height/3,
-        new RowConstraints():
-          this.vgrow = Never
-          this.prefHeight <== stage.height/3,
-        new RowConstraints():
-          this.vgrow = Never
-          this.prefHeight <== stage.height/3)
-
-    root.addColumn(0, gameInterface)
-    root.addColumn(1, gameInfo)
-
-    val table = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints():
-          this.hgrow = Never
-          this.prefWidth <== gameInterface.width/5,
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/1.25)
+      val playersG = new GridPane():
+        this.margin = Insets(0,0,0,5)
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.minWidth <== gameInfo.width/2,
+          new ColumnConstraints():
+            this.minWidth <== gameInfo.width/2)
         this.rowConstraints = Seq(
           new RowConstraints():
+            this.minHeight = 20,
+          new RowConstraints():
+            this.minHeight = 20)
+
+      val player1LName = new Label(player1.name):
+        this.setStyle("-fx-font-weight: bold;")
+        this.font = Font.font("Times New Roman", 14)
+      val player1LPoints = new Label(player1.getPoints.toString):
+        this.font = Font.font("Times New Roman", 14)
+
+      val player2LName = new Label(player2.name):
+        this.setStyle("-fx-font-weight: bold;")
+        this.font = Font.font("Times New Roman", 14)
+      val player2LPoints = new Label(player2.getPoints.toString):
+        this.font = Font.font("Times New Roman", 14)
+
+      playersG.add(player1LName, 0, 0)
+      playersG.add(player1LPoints, 1, 0)
+      playersG.add(player2LName, 0, 1)
+      playersG.add(player2LPoints, 1, 1)
+
+      // Round info
+      val currentRoundL = new Label("Current round: " + game.getRound.ID.toString):
+        this.margin = Insets(0,0,5,5)
+        this.font = Font.font("Times New Roman", 16)
+        this.minWidth <== stage.width/(13/3)
+
+      val nextRoundButton = new Button("Next Round"):
+        this.margin = Insets(0,0,0,5)
+        this.font = Font.font("Times New Roman", 16)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.minWidth <== stage.width/(13/3)
+        this.setDisable(true)
+
+      val lastRound = new Label("Last round: " + scala.math.max(game.getRound.ID - 1, 1).toString):
+        this.font = Font.font("Times New Roman", 16)
+        this.margin = Insets(0,0,5,5)
+        this.setStyle("-fx-text-fill: black;")
+        this.minWidth <== stage.width/(13/3)
+
+      val rounds = Seq(currentRoundL, lastRound)
+
+      // Statistics info
+      val statisticsL = new Label("STATISTICS"):
+        this.font = Font.font("Times New Roman", 20)
+        this.minWidth <== stage.width/(13/3)
+        this.setAlignment(Pos.CENTER)
+        this.setStyle("-fx-font-weight: bold;")
+
+      val statisticsHeight = 20
+
+      val statistics = new GridPane():
+        this.margin = Insets(0,0,0,5)
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.minWidth <== gameInfo.width/3,
+          new ColumnConstraints():
+            this.setHalignment(HPos.CENTER)
+            this.minWidth <== gameInfo.width/3,
+          new ColumnConstraints():
+            this.setHalignment(HPos.CENTER)
+            this.minWidth <== gameInfo.width/3)
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.minHeight = statisticsHeight,
+          new RowConstraints():
+             this.minHeight = statisticsHeight,
+          new RowConstraints():
+             this.minHeight = statisticsHeight,
+          new RowConstraints():
+             this.minHeight = statisticsHeight,
+          new RowConstraints():
+             this.minHeight = statisticsHeight,
+          new RowConstraints():
+             this.minHeight = statisticsHeight,
+          new RowConstraints():
+             this.minHeight = statisticsHeight)
+
+      val player1NameL = new Label(player1.name):
+        this.font = Font.font("Times New Roman", 16)
+      val player2NameL = new Label(player2.name):
+        this.font = Font.font("Times New Roman", 16)
+
+      val mostCardsL = new Label("Most Cards"):
+        this.font = Font.font("Times New Roman", 15)
+      val p1MostCardsL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+      val p2MostCardsL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+
+
+      val mostSpadesL = new Label("Most Spades"):
+        this.font = Font.font("Times New Roman", 15)
+      val p1MostSpadesL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+      val p2MostSpadesL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+
+      val tenL = new Label("10♢"):
+        this.font = Font.font("Times New Roman", 15)
+      val p1TenL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+      val p2TenL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+
+      val twoL = new Label("2♤"):
+        this.font = Font.font("Times New Roman", 15)
+      val p1TwoL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+      val p2TwoL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+
+      val acesL = new Label("Aces"):
+        this.font = Font.font("Times New Roman", 15)
+      val p1AcesL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+      val p2AcesL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+
+      val mökitL = new Label("Mökit"):
+        this.font = Font.font("Times New Roman", 15)
+      val p1MökitL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+      val p2MökitL = new Label():
+        this.font = Font.font("Times New Roman", 15)
+
+      // Used in 'update' method Seq(most cards, most spades, ten of D, two of S, aces, mökit, all points)
+      val player1Points = Seq(p1MostCardsL, p1MostSpadesL, p1TenL, p1TwoL, p1AcesL, p1MökitL, player1LPoints)
+      val player2Points = Seq(p2MostCardsL, p2MostSpadesL, p2TenL, p2TwoL, p2AcesL, p2MökitL, player2LPoints)
+
+      statistics.add(player1NameL, 1, 0)
+      statistics.add(player2NameL, 2, 0)
+
+      statistics.add(mostCardsL, 0, 2)
+      statistics.add(p1MostCardsL, 1, 2)
+      statistics.add(p2MostCardsL, 2, 2)
+
+      statistics.add(mostSpadesL, 0, 3)
+      statistics.add(p1MostSpadesL, 1, 3)
+      statistics.add(p2MostSpadesL, 2, 3)
+
+      statistics.add(tenL, 0, 4)
+      statistics.add(p1TenL, 1, 4)
+      statistics.add(p2TenL, 2, 4)
+
+      statistics.add(twoL, 0, 5)
+      statistics.add(p1TwoL, 1, 5)
+      statistics.add(p2TwoL, 2, 5)
+
+      statistics.add(acesL, 0, 6)
+      statistics.add(p1AcesL, 1, 6)
+      statistics.add(p2AcesL, 2, 6)
+
+      statistics.add(mökitL, 0, 7)
+      statistics.add(p1MökitL, 1, 7)
+      statistics.add(p2MökitL, 2, 7)
+
+      // Labels for information about player's moves (number tells the row)
+      val movesDuringGame = new VBox():
+        this.margin = Insets(5,0,20,5)
+        this.setAlignment(Pos.CENTER_LEFT)
+        this.spacing = 2.0
+        this.minWidth <== stage.width/(13/3)
+      val move1 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move2 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move3 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move4 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move5 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move6 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move7 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move8 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move9 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move10 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move11 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move12 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move13 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+      val move14 = new Label():
+        this.font = Font.font("Times New Roman", 13)
+        this.minWidth <== stage.width/(13/3)
+
+
+      // used in 'update' method
+      val allMoves = Seq(move1, move2, move3, move4, move5, move6, move7, move8, move9, move10, move11, move12, move13, move14)
+
+      movesDuringGame.children = allMoves
+
+      val buttons = new HBox():
+        this.margin = Insets(0,10,0,0)
+        this.setAlignment(Pos.BOTTOM_RIGHT)
+
+      val close = new Button("CLOSE"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.onMouseClicked = (_) =>
+          stage.close()
+
+      buttons.children.addAll(close)
+
+      gameInfo.children.addAll(playersL, playersG,
+        currentRoundL, nextRoundButton, lastRound,
+        statisticsL, statistics, movesDuringGame, buttons)
+
+      // GUI of the game
+      val gameInterface = new GridPane():
+        this.columnConstraints = Seq(new ColumnConstraints():
+          this.prefWidth <== stage.width/1.3)
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.vgrow = Never
+            this.prefHeight <== stage.height/3,
+          new RowConstraints():
+            this.vgrow = Never
+            this.prefHeight <== stage.height/3,
+          new RowConstraints():
+            this.vgrow = Never
             this.prefHeight <== stage.height/3)
 
+      root.addColumn(0, gameInterface)
+      root.addColumn(1, gameInfo)
 
-    val playerOne = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/4.2,
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/1.7,
-        new ColumnConstraints())
-      this.rowConstraints = Seq(
-        new RowConstraints():
-          this.prefHeight <== stage.width/3)
-
-    val playerOneFunctionality = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/4.2)
-      this.rowConstraints = Seq(
-        new RowConstraints():
-          this.prefHeight <== playerOne.height/1.5,
-        new RowConstraints())
+      val table = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.hgrow = Never
+            this.prefWidth <== gameInterface.width/5,
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/1.25)
+          this.rowConstraints = Seq(
+            new RowConstraints():
+              this.prefHeight <== stage.height/3)
 
 
-    val playerTwo = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/4.2,
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/1.7,
-        new ColumnConstraints())
-      this.rowConstraints = Seq(
-        new RowConstraints():
-          this.prefHeight <== stage.width/3)
+      val playerOne = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/4.2,
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/1.7,
+          new ColumnConstraints())
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.prefHeight <== stage.width/3)
 
-    val playerTwoFunctionality = new GridPane():
-      this.columnConstraints = Seq(
-        new ColumnConstraints():
-          this.prefWidth <== gameInterface.width/4.2)
-      this.rowConstraints = Seq(
-        new RowConstraints():
-          this.prefHeight <== playerOne.height/1.5,
-        new RowConstraints())
+      val playerOneFunctionality = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/4.2)
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.prefHeight <== playerOne.height/1.5,
+          new RowConstraints())
 
-    gameInterface.addRow(0, playerTwo)
-    gameInterface.addRow(1, table)
-    gameInterface.addRow(2, playerOne)
-    playerTwo.addColumn(1, playerTwoFunctionality)
-    playerOne.addColumn(1, playerOneFunctionality)
 
-    // table (cards and deck)
-    val deck = new StackPane():
-      this.prefWidth <== gameInterface.width/5
+      val playerTwo = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/4.2,
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/1.7,
+          new ColumnConstraints())
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.prefHeight <== stage.width/3)
 
-    val tableCards = new FlowPane():
-      this.prefWidth <== gameInterface.width/1.25
-      this.border = Border.stroke(Black)
+      val playerTwoFunctionality = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.prefWidth <== gameInterface.width/4.2)
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.prefHeight <== playerOne.height/1.5,
+          new RowConstraints())
+
+      gameInterface.addRow(0, playerTwo)
+      gameInterface.addRow(1, table)
+      gameInterface.addRow(2, playerOne)
+      playerTwo.addColumn(1, playerTwoFunctionality)
+      playerOne.addColumn(1, playerOneFunctionality)
+
+      // table (cards and deck)
+      val deck = new StackPane():
+        this.prefWidth <== gameInterface.width/5
+
+      val tableCards = new FlowPane():
+        this.prefWidth <== gameInterface.width/1.25
+        this.setAlignment(Pos.CENTER)
+        hgap = cardGap
+        vgap = 5.0
+
+      val numberOfDeckCards = new Label():
+        this.setFont(new Font("Times New Roman", 40))
+        this.setStyle("-fx-font-weight: regular;")
+        this.setTextFill(Color.White)
+
+      table.addColumn(1, tableCards)
+      table.addColumn(0, deck)
+
+      // players' hands and collected cards
+      val playerOneCards = new FlowPane():
+        this.margin = Insets(0, 0, 10, 0)
+        this.setAlignment(Pos.CENTER)
+        this.minWidth <== gameInterface.width/1.7
+        // Space between cards
+        hgap = cardGap
+
+      playerOneFunctionality.addRow(1, playerOneCards)
+
+      val playerOneCollectedCards = new StackPane():
+        this.minWidth <== gameInterface.width/4.2
+
+      playerOne.addColumn(0, playerOneCollectedCards)
+
+      val playerTwoCards = new FlowPane():
+        this.setAlignment(Pos.CENTER)
+        this.minWidth <== gameInterface.width/1.7
+        hgap = cardGap
+
+      playerTwoFunctionality.addRow(0, playerTwoCards)
+
+      val playerTwoCollectedCards = new StackPane():
+        this.minWidth <== gameInterface.width/4.2
+
+      playerTwo.addColumn(0, playerTwoCollectedCards)
+
+      // players' buttons
+      val playerOneButtons = new VBox():
+        this.margin = Insets(0,0,15,0)
+        this.setAlignment(Pos.BOTTOM_LEFT)
+        this.spacing = 5.0
+      val playerTwoButtons = new VBox():
+        this.margin = Insets(15,0,0,0)
+        this.setAlignment(Pos.TOP_LEFT)
+        this.spacing = 5.0
+
+      val playerOneCollecting = new HBox():
+        this.spacing = 5.0
+        this.margin = Insets(0,0,23,0)
+        this.minWidth <== gameInterface.width/1.7
+        this.setAlignment(Pos.BOTTOM_CENTER)
+        this.setVisible(false)
+      val playerTwoCollecting = new HBox():
+        this.spacing = 5.0
+        this.margin = Insets(23,0,0,0)
+        this.minWidth <== gameInterface.width/1.7
+        this.setAlignment(Pos.TOP_CENTER)
+        this.setVisible(false)
+
+      val placePOne = new Button("PLACE"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.setDisable(true)
+      val placePTwo = new Button("PLACE"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.setDisable(true)
+
+      val playPOne = new Button("PLAY"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.setDisable(true)
+      val playPTwo = new Button("PLAY"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.setDisable(true)
+
+      val collectOne = new Button("COLLECT"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.setDisable(true)
+      val collectTwo = new Button("COLLECT"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.setDisable(true)
+
+      val forfeitOne = new Button("FORFEIT"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.onMouseClicked = (_) =>
+          val winners: Seq[Player] = game.players.filter( _ != player1 ).toSeq
+          if winners.length == 1 then
+            winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player1)
+          else
+            drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
+      val forfeitTwo = new Button("FORFEIT"):
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.onMouseClicked = (_) =>
+          val winners: Seq[Player] = game.players.filter( _ != player2 ).toSeq
+          if winners.length == 1 then
+            winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player2)
+          else
+            drawStage(winners, gameInfo, nextRoundButton, "forfeit", player2)
+
+
+      val cardValueOne = new Label("What"):
+        this.margin = Insets(0,0,5,0)
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-text-fill: white;")
+      val cardValueTwo = new Label("What"):
+        this.margin = Insets(5,0,0,0)
+        this.font = Font.font("Times New Roman", 14)
+        this.setStyle("-fx-text-fill: white;")
+
+      playerOneButtons.children.addAll(placePOne, playPOne, forfeitOne)
+      playerTwoButtons.children.addAll(placePTwo, playPTwo, forfeitTwo)
+
+      playerOneCollecting.children.addAll(cardValueOne, collectOne)
+      playerTwoCollecting.children.addAll(cardValueTwo, collectTwo)
+
+      playerOneFunctionality.addRow(0, playerOneCollecting)
+      playerTwoFunctionality.addRow(1, playerTwoCollecting)
+
+      playerOne.addColumn(2, playerOneButtons)
+      playerTwo.addColumn(2, playerTwoButtons)
+
+      // Method for updating the GUI after every move
+      def update() = updateGame(
+        game.players.toSeq,
+        Seq(playerOneCards, playerTwoCards),
+        Seq(playerOneCollectedCards, playerTwoCollectedCards),
+        Seq(placePOne, placePTwo),
+        Seq(playPOne, playPTwo),
+        Seq(collectOne, collectTwo),
+        Seq(forfeitOne, forfeitTwo),
+        Seq(playerOneCollecting, playerTwoCollecting),
+        Seq(cardValueOne, cardValueTwo),
+        game.table,
+        tableCards,
+        deck,
+        numberOfDeckCards,
+        Seq(player1Points, player2Points),
+        allMoves,
+        rounds,
+        nextRoundButton)
+
+      nextRoundButton.onMouseClicked = (_) =>
+          playNextRound(game, nextRoundButton, rounds)
+          update()
+
+      // players' buttons name: {functionality and which player}
+      placePOne.onMouseClicked = (_) =>
+            placingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
+            update()
+
+      placePTwo.onMouseClicked = (_) =>
+            placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
+            update()
+
+      playPOne.onMouseClicked = (_) =>
+            playingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
+            update()
+
+      playPTwo.onMouseClicked = (_) =>
+            playingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
+            update()
+
+      collectOne.onMouseClicked = (_) =>
+          collectingCards(game.players.head, game.table, allMoves)
+          update()
+          if winner.nonEmpty then
+            if winner.length == 1 then
+              winStage(winner.head, gameInfo, nextRoundButton, "points", player1)
+            else
+              drawStage(winner, gameInfo, nextRoundButton, "points", player1)
+
+      collectTwo.onMouseClicked = (_) =>
+          collectingCards(game.players.last, game.table, allMoves)
+          update()
+          if winner.nonEmpty then
+            if winner.length == 1 then
+              winStage(winner.head, gameInfo, nextRoundButton,  "points", player2)
+            else
+              drawStage(winner, gameInfo, nextRoundButton, "points", player2)
+
+      update()
+
+      root.setStyle(
+        "-fx-background-image: url('GameBackground.jpg');" +
+        "-fx-background-size: cover;" +
+        "-fx-background-position: center center;")
+
+      val scene = Scene(parent = root)
+      stage.scene = scene
+
+    catch
+      case e: Exception => errorStage(e.toString)
+
+
+  private def winStage(player: Player, info: VBox, nextRoundB: Button, reason: String, forfeitP: Player) =
+
+    // Delete the game
+    DataSaving.delete()
+    val newRoot = new HBox()
+    val winRoot = new VBox():
+      this.minWidth <== stage.width/1.345
       this.setAlignment(Pos.CENTER)
-      hgap = cardGap
-      vgap = cardGap
+      this.spacing = 10.0
 
-    val numberOfDeckCards = new Label():
-      this.setFont(new Font("Times New Roman", 40))
-      this.setStyle("-fx-font-weight: regular")
-      this.setTextFill(Color.White)
+    val gameOver = new Label("GAME OVER"):
+      this.font = Font.font("Times New Romans", 32)
+      this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: bold;")
 
-    table.addColumn(1, tableCards)
-    table.addColumn(0, deck)
+    val winner = new Label("WINNER: " + player.name):
+      this.font = Font.font("Times New Romans", 25)
+      this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
 
-    // players' hands and collected cards
-    val playerOneCards = new FlowPane():
-      this.border = Border.stroke(Black)
+    val reasonL = new Label():
+      this.font = Font.font("Times New Romans", 20)
+      this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
+
+    reasonL.text =
+      reason match
+        case "points" => s"${player.name} got ${game.pointsToWin} points"
+        case "forfeit" => s"${forfeitP.name} forfeited the match"
+
+    val buttons = new HBox():
       this.setAlignment(Pos.CENTER)
-      this.minWidth <== gameInterface.width/1.7
-      // Space between cards
-      hgap = cardGap
+      this.spacing = 10.0
 
-    playerOneFunctionality.addRow(1, playerOneCards)
+    val restart = new Button("RESTART"):
+       this.font = Font.font("Times New Roman", 16)
+       this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+       this.onMouseClicked = (_) =>
+         restartGame()
+         TwoPlayersInterface.start()
 
-    val playerOneCollectedCards = new StackPane():
-      this.minWidth <== gameInterface.width/4.2
+    val close = new Button("CLOSE"):
+       this.font = Font.font("Times New Roman", 14)
+       this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+       this.onMouseClicked = (_) =>
+         stage.close()
+         stage.close()
 
-    playerOne.addColumn(0, playerOneCollectedCards)
+    buttons.children.addAll(restart, close)
+    winRoot.children.addAll(gameOver, winner, reasonL, buttons)
+    newRoot.children.addAll(winRoot, info)
 
-    val playerTwoCards = new FlowPane():
-      this.border = Border.stroke(Black)
+     newRoot.setStyle(
+      "-fx-background-image: url('GameBackground.jpg');" +
+      "-fx-background-size: cover;" +
+      "-fx-background-position: center center;" +
+      "-fx-background-color: blur(35px);")
+
+    nextRoundB.setDisable(true)
+    val winScene = new Scene(parent = newRoot)
+    stage.scene = winScene
+
+
+  private def drawStage(players: Seq[Player], info: VBox, nextRoundB: Button, reason: String, forfeitP: Player) =
+
+    // Delete the game
+    DataSaving.delete()
+    val newRoot = new HBox()
+    val drawRoot = new VBox():
+      this.minWidth <== stage.width/1.3
       this.setAlignment(Pos.CENTER)
-      this.minWidth <== gameInterface.width/1.7
-      hgap = cardGap
+      this.spacing = 10.0
 
-    playerTwoFunctionality.addRow(0, playerTwoCards)
+    val draw = new Label("DRAW"):
+      this.font = Font.font("Times New Romans", 32)
+      this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: bold;")
 
-    val playerTwoCollectedCards = new StackPane():
-      this.minWidth <== gameInterface.width/4.2
+    val winnersL = new Label("WINNER: " + players.map( _.name ).mkString(" and ")):
+      this.font = Font.font("Times New Romans", 25)
+      this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
 
-    playerTwo.addColumn(0, playerTwoCollectedCards)
+    val reasonL = new Label():
+      this.font = Font.font("Times New Romans", 20)
+      this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
 
-    // players' buttons
-    val playerOneButtons = new VBox()
-    val playerTwoButtons = new VBox()
-    val playerOneCollecting = new HBox():
-      this.minWidth <== gameInterface.width/1.7
-      this.setAlignment(Pos.BOTTOM_CENTER)
-      this.setVisible(false)
-    val playerTwoCollecting = new HBox():
-      this.minWidth <== gameInterface.width/1.7
-      this.setAlignment(Pos.TOP_CENTER)
-      this.setVisible(false)
+    reasonL.text =
+      reason match
+        case "points" => s"${players.map( _.name ).mkString(" and ")} got ${game.pointsToWin} points"
+        case "forfeit" => s"${forfeitP.name} forfeited the match"
 
-    val placePOne = new Button("Place"):
-      this.setDisable(true)
-    val placePTwo = new Button("Place"):
-      this.setDisable(true)
-    val playPOne = new Button("Play"):
-      this.setDisable(true)
-    val playPTwo = new Button("Play"):
-      this.setDisable(true)
-    val collectOne = new Button("Collect"):
-      this.setDisable(true)
-    val collectTwo = new Button("Collect"):
-      this.setDisable(true)
+    val buttons = new HBox():
+      this.setAlignment(Pos.CENTER)
+      this.spacing = 10.0
 
-    val cardValueOne = new Label("What")
-    val cardValueTwo = new Label("What")
+    val restart = new Button("RESTART"):
+       this.font = Font.font("Times New Roman", 16)
+       this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+       this.onMouseClicked = (_) =>
+         restartGame()
 
-    playerOneButtons.children.addAll(placePOne, playPOne)
-    playerTwoButtons.children.addAll(placePTwo, playPTwo)
+    val close = new Button("CLOSE"):
+       this.font = Font.font("Times New Roman", 14)
+       this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+       this.onMouseClicked = (_) =>
+         stage.close()
+         stage.close()
 
-    playerOneCollecting.children.addAll(cardValueOne, collectOne)
-    playerTwoCollecting.children.addAll(cardValueTwo, collectTwo)
-
-    playerOneFunctionality.addRow(0, playerOneCollecting)
-    playerTwoFunctionality.addRow(1, playerTwoCollecting)
-
-    playerOne.addColumn(2, playerOneButtons)
-    playerTwo.addColumn(2, playerTwoButtons)
-
-    // Method for updating the GUI after every move
-    def update() = updateGame(
-      game.players.toSeq,
-      Seq(playerOneCards, playerTwoCards),
-      Seq(playerOneCollectedCards, playerTwoCollectedCards),
-      Seq(placePOne, placePTwo),
-      Seq(playPOne, playPTwo),
-      Seq(collectOne, collectTwo),
-      Seq(playerOneCollecting, playerTwoCollecting),
-      Seq(cardValueOne, cardValueTwo),
-      game.table,
-      tableCards,
-      deck,
-      numberOfDeckCards,
-      Seq(player1Points, player2Points),
-      allMoves,
-      rounds,
-      nextRoundButton)
-
-    nextRoundButton.onMouseClicked = (_) =>
-        playNextRound(game, nextRoundButton)
-        update()
-
-    // players' buttons name: {functionality and which player}
-    placePOne.onMouseClicked = (_) =>
-          placingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
-          update()
-
-    placePTwo.onMouseClicked = (_) =>
-          placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
-          update()
-
-    playPOne.onMouseClicked = (_) =>
-          playingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
-          update()
-
-    playPTwo.onMouseClicked = (_) =>
-          playingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
-          update()
-
-    collectOne.onMouseClicked = (_) =>
-        collectingCards(game.players.head, game.table, allMoves)
-        update()
-
-    collectTwo.onMouseClicked = (_) =>
-        collectingCards(game.players.last, game.table, allMoves)
-        update()
-
-    update()
-
-    val scene = Scene(parent = root)
-    stage.scene = scene
+    buttons.children.addAll(restart, close)
+    drawRoot.children.addAll(draw, winnersL, reasonL, buttons)
+    newRoot.children.addAll(drawRoot, info)
 
 
+     newRoot.setStyle(
+      "-fx-background-image: url('GameBackground.jpg');" +
+      "-fx-background-size: cover;" +
+      "-fx-background-position: center center;" +
+      "-fx-background-color: blur(35px);")
+
+    nextRoundB.setDisable(true)
+    val drawScene = new Scene(parent = newRoot)
+    stage.scene = drawScene
+
+  private def errorStage(error: String) =
+
+    val loadStage = new Stage
+
+    val newRoot = new VBox():
+      this.setAlignment(Pos.CENTER)
+      this.spacing = 10.0
+
+    val errorL = new Label("ERROR"):
+      this.font = Font.font("Times New Romans", 25)
+      this.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;")
+
+    val reasonL = new Label(error):
+      this.font = Font.font("Times New Romans", 16)
+      this.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;")
+
+    val ok = new Button("OKAY"):
+      this.font = Font.font("Times New Romans", 14)
+      this.setStyle("-fx-text-fill: black;")
+      this.onMouseClicked = (_) =>
+        loadStage.close()
+
+    newRoot.children.addAll(errorL, reasonL, ok)
+
+    val scene = new Scene(parent = newRoot, 300, 150)
+    loadStage.initStyle(StageStyle.Undecorated)
+
+    loadStage.scene = scene
+    loadStage.show()

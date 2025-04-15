@@ -1,4 +1,5 @@
 package FileWriterReader
+import Exceptions.CardCannotBePlaced
 import GameLogic.*
 
 import java.io.{File, FileWriter, PrintWriter}
@@ -9,23 +10,35 @@ object DataSaving:
 
   // creating and updating a file
   def createAFile(game: Game) =
-    val fileWriter = new PrintWriter(new File(fileName))
+    try
+      val fileWriter = new PrintWriter(new File(fileName))
+  
+      for player <- game.players do
+        val playerInfo = Seq("P",
+          player.name, player.getPoints.toString,
+          player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
+          player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+  
+        fileWriter.write(playerInfo + "\n")
+  
+      val table = game.table
+      val tableInfo = Seq("T", game.turn.name,
+        table.cards.length.toString,
+        table.cards.map( _.toString ).mkString(","),
+        table.cardDeck.deck.length.toString,
+        table.cardDeck.deck.map( _.toString ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+  
+      fileWriter.write(tableInfo)
+      fileWriter.close()
+    catch
+      case e =>  throw Exception("FILE: writing error")
 
-    for player <- game.players do
-      val playerInfo = Seq("P",
-        player.name, player.getPoints.toString,
-        player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
-        player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
 
-      fileWriter.write(playerInfo + "\n")
-
-    val table = game.table
-    val tableInfo = Seq("T", game.turn.name,
-      table.cards.length.toString,
-      table.cards.map( _.toString ).mkString(","),
-      table.cardDeck.deck.length.toString,
-      table.cardDeck.deck.map( _.toString ).mkString(",")).filter( _.nonEmpty ).mkString(",")
-
-    fileWriter.write(tableInfo)
-    fileWriter.close()
-
+  // Method for deleting the file
+  def delete() =
+    try
+      val file = new File(fileName)
+      if file.exists() then
+        file.delete()
+    catch
+      case e => throw Exception("FILE: deleting error")
