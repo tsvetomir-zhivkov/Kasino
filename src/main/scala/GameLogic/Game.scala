@@ -3,7 +3,7 @@ package GameLogic
 import scala.collection.mutable.Buffer
 import scala.util.Random
 
-class Game(val players: Set[Player]): //val gameMode: GameMode):
+class Game(val players: Set[Player], val gameMode: String): //val gameMode: GameMode):
 
   val table: Table = Table()
   players.foreach(table.joinTable(_))
@@ -15,8 +15,8 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
   // each player's points of the rounds
   private var playersPoints: Map[Player, Buffer[Seq[Int]]] = players.map( player => player -> Buffer() ).toMap
   val game: Buffer[Round] = Buffer()
-  private val seed = Random.setSeed(29488)
-  private var playerToPlay = Random.shuffle(players).head
+  Random.setSeed(System.nanoTime())
+  private var playerToPlay = players.toSeq(Random.nextInt(players.size))
   
   // Reset everything 
   def endRound(): Unit =
@@ -130,3 +130,10 @@ class Game(val players: Set[Player]): //val gameMode: GameMode):
       Seq()
     else
       winner.map( (player, points) => player).toSeq
+
+
+trait GameMode
+
+trait OneVsOne extends GameMode
+
+trait OneVsOneVsOne extends GameMode

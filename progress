@@ -58,3 +58,7 @@ Statistics and other info implemented
 
 Today:
 Game is playable, we have also better GUI. Data saving and reading is working. User can continue a previous game
+
+16.04
+Game design is ready, the game is working well. There are some bugs, but I will fix them. Data reading and writing is working
++ gui for three players

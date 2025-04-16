@@ -473,6 +473,7 @@ object TwoPlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player1)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
+          createGame(game.players.map(_.name).toSeq)
       val forfeitTwo = new Button("FORFEIT"):
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
@@ -482,7 +483,7 @@ object TwoPlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player2)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player2)
-
+          createGame(game.players.map(_.name).toSeq)
 
       val cardValueOne = new Label("What"):
         this.margin = Insets(0,0,5,0)
@@ -652,7 +653,7 @@ object TwoPlayersInterface extends JFXApp3:
       this.font = Font.font("Times New Romans", 32)
       this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: bold;")
 
-    val winnersL = new Label("WINNER: " + players.map( _.name ).mkString(" and ")):
+    val winnersL = new Label("WINNERS: " + players.map( _.name ).mkString(" and ")):
       this.font = Font.font("Times New Romans", 25)
       this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
 

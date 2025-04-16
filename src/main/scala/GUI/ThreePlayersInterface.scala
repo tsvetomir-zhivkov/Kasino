@@ -3,19 +3,21 @@ package GUI
 import FileWriterReader.DataSaving
 import GUI.Test.stage
 import GameLogic.*
-import javafx.geometry.{HPos, Pos}
+import javafx.geometry.{HPos, Pos, VPos}
 import scalafx.application.JFXApp3
 import scalafx.geometry.Insets
 import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label}
 import scalafx.scene.image.ImageView
 import scalafx.scene.layout.{Background, Border, ColumnConstraints, FlowPane, GridPane, HBox, RowConstraints, StackPane, VBox}
-import scalafx.scene.paint.Color.Black
+import scalafx.scene.paint.Color.{Black, White}
 import Helper.*
 import scalafx.scene.layout.Priority.Never
 import scalafx.scene.paint.Color
 import scalafx.scene.text.Font
 import scalafx.stage.{Stage, StageStyle}
+
+import scala.language.postfixOps
 
 //margin = Insets(10, 200, 50, 200)
 // GUI for two players (GameMode: 1vs1)
@@ -264,7 +266,7 @@ object ThreePlayersInterface extends JFXApp3:
 
       // Labels for information about player's moves (number tells the row)
       val movesDuringGame = new VBox():
-        this.margin = Insets(5,0,20,5)
+        this.margin = Insets(5,0,10,5)
         this.setAlignment(Pos.CENTER_LEFT)
         this.spacing = 2.0
         this.minWidth <== stage.width/(13/3)
@@ -355,9 +357,9 @@ object ThreePlayersInterface extends JFXApp3:
         this.columnConstraints = Seq(
           new ColumnConstraints():
             this.hgrow = Never
-            this.prefWidth <== gameInterface.width/5,
+            this.prefWidth <== gameInterface.width/1.25,
           new ColumnConstraints():
-            this.prefWidth <== gameInterface.width/1.25)
+            this.prefWidth <== gameInterface.width/5)
           this.rowConstraints = Seq(
             new RowConstraints():
               this.prefHeight <== stage.height/3)
@@ -383,7 +385,6 @@ object ThreePlayersInterface extends JFXApp3:
             this.prefHeight <== playerOne.height/1.5,
           new RowConstraints())
 
-
       val playerTwo = new GridPane():
         this.columnConstraints = Seq(
           new ColumnConstraints():
@@ -404,18 +405,36 @@ object ThreePlayersInterface extends JFXApp3:
             this.prefHeight <== playerOne.height/1.5,
           new RowConstraints())
 
+      val playerThree = new GridPane():
+        this.columnConstraints = Seq(
+          new ColumnConstraints():
+            this.prefWidth <== stage.width/5.6)
+        this.rowConstraints = Seq(
+          new RowConstraints():
+            this.minHeight <== stage.height/4.7,
+          new RowConstraints():
+            this.minHeight <== stage.height/1.4,
+          new RowConstraints():
+            this.minHeight <== stage.height/14
+            this.setValignment(VPos.BOTTOM))
+
+      root.addColumn(0, playerThree)
+
       val playerThreeFunctionality = new GridPane():
           this.columnConstraints = Seq(
-            new ColumnConstraints(),
+            new ColumnConstraints():
+              this.prefWidth <== playerThree.width/1.5,
             new ColumnConstraints())
           this.rowConstraints = Seq(
-            new RowConstraints())
+            new RowConstraints():
+              this.minHeight = 500)
 
       gameInterface.addRow(0, playerTwo)
       gameInterface.addRow(1, table)
       gameInterface.addRow(2, playerOne)
       playerTwo.addColumn(1, playerTwoFunctionality)
       playerOne.addColumn(1, playerOneFunctionality)
+      playerThree.addRow(1, playerThreeFunctionality)
 
       // table (cards and deck)
       val deck = new StackPane():
@@ -432,8 +451,8 @@ object ThreePlayersInterface extends JFXApp3:
         this.setStyle("-fx-font-weight: regular;")
         this.setTextFill(Color.White)
 
-      table.addColumn(1, tableCards)
-      table.addColumn(0, deck)
+      table.addColumn(0, tableCards)
+      table.addColumn(1, deck)
 
       // players' hands and collected cards
       val playerOneCards = new FlowPane():
@@ -446,6 +465,8 @@ object ThreePlayersInterface extends JFXApp3:
       playerOneFunctionality.addRow(1, playerOneCards)
 
       val playerOneCollectedCards = new StackPane():
+        this.setAlignment(Pos.BOTTOM_LEFT)
+        this.margin = Insets(0,0,15,5)
         this.minWidth <== gameInterface.width/4.2
 
       playerOne.addColumn(0, playerOneCollectedCards)
@@ -458,30 +479,38 @@ object ThreePlayersInterface extends JFXApp3:
       playerTwoFunctionality.addRow(0, playerTwoCards)
 
       val playerTwoCollectedCards = new StackPane():
+        this.setAlignment(Pos.TOP_LEFT)
+        this.margin = Insets(15,5,0,0)
         this.minWidth <== gameInterface.width/4.2
-
-      val playerThreeCards = new FlowPane():
-        this.border = Border.stroke(Black)
-        this.margin = Insets(0, 0, 0, 0)
-        this.setAlignment(Pos.CENTER)
-        // Space between cards
-        vgap = cardGap
 
       playerTwo.addColumn(0, playerTwoCollectedCards)
 
-      val playerThreeCollectedCards = new StackPane()
+      val playerThreeCards = new FlowPane():
+        this.setAlignment(Pos.CENTER_LEFT)
+        this.margin = Insets(0,0,0,30)
+        // Space between cards
+        vgap = -30
 
+      playerThreeFunctionality.addColumn(0, playerThreeCards)
+
+      val playerThreeCollectedCards = new StackPane():
+         this.setAlignment(Pos.TOP_LEFT)
+         this.margin = Insets(0,0,0,42)
+         this.minWidth <== stage.width/(4.2*1.3)
+
+      playerThree.addRow(0, playerThreeCollectedCards)
       // players' buttons
       val playerOneButtons = new VBox():
-        this.margin = Insets(0,0,15,0)
+        this.margin = Insets(0,0,15,10)
         this.setAlignment(Pos.BOTTOM_LEFT)
         this.spacing = 5.0
       val playerTwoButtons = new VBox():
-        this.margin = Insets(15,0,0,0)
+        this.margin = Insets(15,0,0,10)
         this.setAlignment(Pos.TOP_LEFT)
         this.spacing = 5.0
       val playerThreeButtons = new HBox():
-        this.margin = Insets(0,0,0,0)
+        this.minHeight <== stage.height/28
+        this.margin = Insets(10,0,5,5)
         this.setAlignment(Pos.TOP_LEFT)
         this.spacing = 5.0
 
@@ -498,11 +527,15 @@ object ThreePlayersInterface extends JFXApp3:
         this.setAlignment(Pos.TOP_CENTER)
         this.setVisible(false)
       val playerThreeCollecting = new HBox():
+        this.minHeight <== stage.height/28
         this.spacing = 5.0
-        this.margin = Insets(23,0,0,0)
-        this.minWidth <== gameInterface.width/1.7
+        this.minWidth <== playerThreeFunctionality.width/2.9
         this.setAlignment(Pos.TOP_CENTER)
         this.setVisible(false)
+
+      val playerThreeAllButtos = new VBox():
+        this.setAlignment(Pos.CENTER)
+        this.children = Seq(playerThreeCollecting, playerThreeButtons)
 
       val placePOne = new Button("PLACE"):
         this.font = Font.font("Times New Roman", 14)
@@ -552,6 +585,7 @@ object ThreePlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player1)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
+          createGame(game.players.map(_.name).toSeq)
       val forfeitTwo = new Button("FORFEIT"):
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
@@ -561,6 +595,7 @@ object ThreePlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player2)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player2)
+          createGame(game.players.map(_.name).toSeq)
       val forfeitThree = new Button("FORFEIT"):
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
@@ -572,22 +607,23 @@ object ThreePlayersInterface extends JFXApp3:
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player3)
 
 
-      val cardValueOne = new Label("What"):
+      val cardValueOne = new Label():
         this.margin = Insets(0,0,5,0)
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-text-fill: white;")
-      val cardValueTwo = new Label("What"):
+      val cardValueTwo = new Label():
         this.margin = Insets(5,0,0,0)
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-text-fill: white;")
-      val cardValueThree = new Label("What"):
-        this.margin = Insets(0,0,5,0)
+      val cardValueThree = new Label():
+        this.margin = Insets(0,0,3,0)
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-text-fill: white;")
 
       playerOneButtons.children.addAll(placePOne, playPOne, forfeitOne)
       playerTwoButtons.children.addAll(placePTwo, playPTwo, forfeitTwo)
-      playerThreeButtons.children.addAll(placePThree, playPThree, forfeitThree)
+      playerThreeButtons.children.addAll(forfeitThree, playPThree, placePThree)
+
 
       playerOneCollecting.children.addAll(cardValueOne, collectOne)
       playerTwoCollecting.children.addAll(cardValueTwo, collectTwo)
@@ -595,9 +631,11 @@ object ThreePlayersInterface extends JFXApp3:
 
       playerOneFunctionality.addRow(0, playerOneCollecting)
       playerTwoFunctionality.addRow(1, playerTwoCollecting)
+      //playerThreeFunctionality.addColumn(1, playerThreeCollecting)
 
       playerOne.addColumn(2, playerOneButtons)
       playerTwo.addColumn(2, playerTwoButtons)
+      playerThree.addRow(2, playerThreeAllButtos)
 
       // Method for updating the GUI after every move
       def update() = updateGame(
@@ -725,7 +763,7 @@ object ThreePlayersInterface extends JFXApp3:
        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
        this.onMouseClicked = (_) =>
          restartGame()
-         TwoPlayersInterface.start()
+         ThreePlayersInterface.start()
 
     val close = new Button("CLOSE"):
        this.font = Font.font("Times New Roman", 14)
@@ -763,7 +801,7 @@ object ThreePlayersInterface extends JFXApp3:
       this.font = Font.font("Times New Romans", 32)
       this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: bold;")
 
-    val winnersL = new Label("WINNER: " + players.map( _.name ).mkString(" and ")):
+    val winnersL = new Label("WINNERS: " + players.map( _.name ).mkString(" and ")):
       this.font = Font.font("Times New Romans", 25)
       this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
 
@@ -785,6 +823,7 @@ object ThreePlayersInterface extends JFXApp3:
        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
        this.onMouseClicked = (_) =>
          restartGame()
+         ThreePlayersInterface.start()
 
     val close = new Button("CLOSE"):
        this.font = Font.font("Times New Roman", 14)

@@ -6,7 +6,7 @@ import scala.util.Random
 class Deck:
 
   val allCards = Buffer[Card](twoOfDiamonds, threeOfDiamonds, fourOfDiamonds, fiveOfDiamonds,
-    sixOfDiamonds)/*, sevenOfDiamonds, eightOfDiamonds, nineOfDiamonds, tenOfDiamonds, jackOfDiamonds,
+    sixOfDiamonds, sevenOfDiamonds)/*, eightOfDiamonds, nineOfDiamonds, tenOfDiamonds, jackOfDiamonds,
     queenOfDiamonds, kingOfDiamonds, aceOfDiamonds, twoOfClubs, threeOfClubs, fourOfClubs, fiveOfClubs,
     sixOfClubs, sevenOfClubs, eightOfClubs, nineOfClubs, tenOfClubs, jackOfClubs, queenOfClubs, kingOfClubs,
     aceOfClubs, twoOfHearts, threeOfHearts, fourOfHearts, fiveOfHearts, sixOfHearts, sevenOfHearts,

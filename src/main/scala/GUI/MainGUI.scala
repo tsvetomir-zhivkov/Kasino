@@ -103,7 +103,7 @@ object MainGUI extends JFXApp3:
                 errorStage("Names must be unique")
               else
                 Helper.createGame(Seq(player1Name.getText, player2Name.getText, player3Name.getText))
-                //TwoPlayersInterface.start()
+                ThreePlayersInterface.start()
   
       buttons.children = Seq(createGame, closeGame2)
   
@@ -158,48 +158,55 @@ object MainGUI extends JFXApp3:
 
   // asking if the user wants to continue the previous game
   private def loadLastGame(file: File) =
-
-    val loadStage = new Stage
-
-    val lScene = new VBox():
-      this.setAlignment(Pos.CENTER)
-      this.spacing = 10.0
-
-    val label1 = new Label("GAME FOUND"):
-      this.font = Font.font("Times New Romans", 25)
-      this.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;")
-
-    val label2 = new Label("Do you want to continue your game?"):
-      this.font = Font.font("Times New Romans", 16)
-      this.setStyle("-fx-text-fill: black;")
-
-    val buttons = new HBox():
-      this.setAlignment(Pos.CENTER)
-      this.spacing = 10.0
-
-    val yes = new Button("YES"):
-      this.font = Font.font("Times New Romans", 14)
-      this.setStyle("-fx-text-fill: black;")
-      this.onMouseClicked = (_) =>
-        DataReading.loadGame()
-        TwoPlayersInterface.start()
-        loadStage.close()
-
-    val no = new Button("NO"):
-      this.font = Font.font("Times New Romans", 14)
-      this.setStyle("-fx-text-fill: black;")
-      this.onMouseClicked = (_) =>
-        file.delete()
-        loadStage.close()
-
-    buttons.children.addAll(yes, no)
-    lScene.children.addAll(label1, label2, buttons)
-
-    val scene = new Scene(parent = lScene, 300, 150)
-    loadStage.initStyle(StageStyle.Undecorated)
-
-    loadStage.scene = scene
-    loadStage.show()
+    try
+      val loadStage = new Stage
+  
+      val lScene = new VBox():
+        this.setAlignment(Pos.CENTER)
+        this.spacing = 10.0
+  
+      val label1 = new Label("GAME FOUND"):
+        this.font = Font.font("Times New Romans", 25)
+        this.setStyle("-fx-text-fill: black;" + "-fx-font-weight: bold;")
+  
+      val label2 = new Label("Do you want to continue your game?"):
+        this.font = Font.font("Times New Romans", 16)
+        this.setStyle("-fx-text-fill: black;")
+  
+      val buttons = new HBox():
+        this.setAlignment(Pos.CENTER)
+        this.spacing = 10.0
+  
+      val yes = new Button("YES"):
+        this.font = Font.font("Times New Romans", 14)
+        this.setStyle("-fx-text-fill: black;")
+        this.onMouseClicked = (_) =>
+          DataReading.loadGame()
+          game.gameMode match
+            case "OneVsOne" =>
+              TwoPlayersInterface.start()
+              loadStage.close()
+            case "OneVsOneVsOne" =>
+              ThreePlayersInterface.start()
+              loadStage.close()
+  
+      val no = new Button("NO"):
+        this.font = Font.font("Times New Romans", 14)
+        this.setStyle("-fx-text-fill: black;")
+        this.onMouseClicked = (_) =>
+          file.delete()
+          loadStage.close()
+  
+      buttons.children.addAll(yes, no)
+      lScene.children.addAll(label1, label2, buttons)
+  
+      val scene = new Scene(parent = lScene, 300, 150)
+      loadStage.initStyle(StageStyle.Undecorated)
+  
+      loadStage.scene = scene
+      loadStage.show()
+    catch
+      case e: Exception => errorStage(e.toString)
 
 
   private def errorStage(error: String) =
