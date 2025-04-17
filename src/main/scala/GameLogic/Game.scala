@@ -16,8 +16,9 @@ class Game(val players: Set[Player], val gameMode: String): //val gameMode: Game
   private var playersPoints: Map[Player, Buffer[Seq[Int]]] = players.map( player => player -> Buffer() ).toMap
   val game: Buffer[Round] = Buffer()
   Random.setSeed(System.nanoTime())
-  private var playerToPlay = players.toSeq(Random.nextInt(players.size))
-  
+  private var playerToPlay =
+    if gameMode == "OneVsBot" then players.head else players.toSeq(Random.nextInt(players.size))
+
   // Reset everything 
   def endRound(): Unit =
     players.foreach( player => playersPoints(player).append(round.pointCalculator(player)) )
@@ -28,9 +29,12 @@ class Game(val players: Set[Player], val gameMode: String): //val gameMode: Game
     round = Round(currentRound, players)
 
   def nextPlayerToPlay(): Unit =
-    val indexOfPlayer = players.zipWithIndex.filter( (p, i) => p == playerToPlay ).head._2
-    val next = (indexOfPlayer + 1) % players.size
-    playerToPlay = players.zipWithIndex.filter( (p, i) => i == next).head._1
+    if gameMode == "OneVsBot" then
+      playerToPlay = players.head
+    else
+      val indexOfPlayer = players.zipWithIndex.filter( (p, i) => p == playerToPlay ).head._2
+      val next = (indexOfPlayer + 1) % players.size
+      playerToPlay = players.zipWithIndex.filter( (p, i) => i == next).head._1
   
   def turn = playerToPlay
   

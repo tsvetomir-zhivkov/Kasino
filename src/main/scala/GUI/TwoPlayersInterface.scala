@@ -442,6 +442,8 @@ object TwoPlayersInterface extends JFXApp3:
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.setDisable(true)
       val placePTwo = new Button("PLACE"):
+        if game.gameMode == "OneVsBot" then
+          this.setVisible(false)
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.setDisable(true)
@@ -451,6 +453,8 @@ object TwoPlayersInterface extends JFXApp3:
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.setDisable(true)
       val playPTwo = new Button("PLAY"):
+        if game.gameMode == "OneVsBot" then
+          this.setVisible(false)
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.setDisable(true)
@@ -473,8 +477,12 @@ object TwoPlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player1)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
-          createGame(game.players.map(_.name).toSeq)
+          if game.gameMode == "OneVsBot" then
+              createGame(Seq(game.players.head.name))
+          else createGame(game.players.map(_.name).toSeq)
       val forfeitTwo = new Button("FORFEIT"):
+        if game.gameMode == "OneVsBot" then
+          this.setVisible(false)
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.onMouseClicked = (_) =>
@@ -534,6 +542,24 @@ object TwoPlayersInterface extends JFXApp3:
       placePOne.onMouseClicked = (_) =>
             placingCard(game.players.head, game.players.head.playerChosenCard.getOrElse(throw Exception()), allMoves)
             update()
+            if game.gameMode == "OneVsBot" then
+              bot.get.botTurn(game.players.toSeq,
+                                Seq(playerOneCards, playerTwoCards),
+                                Seq(playerOneCollectedCards, playerTwoCollectedCards),
+                                Seq(placePOne, placePTwo),
+                                Seq(playPOne, playPTwo),
+                                Seq(collectOne, collectTwo),
+                                Seq(forfeitOne, forfeitTwo),
+                                Seq(playerOneCollecting, playerTwoCollecting),
+                                Seq(cardValueOne, cardValueTwo),
+                                game.table,
+                                tableCards,
+                                deck,
+                                numberOfDeckCards,
+                                Seq(player1Points, player2Points),
+                                allMoves,
+                                rounds,
+                                nextRoundButton)
 
       placePTwo.onMouseClicked = (_) =>
             placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
@@ -550,6 +576,24 @@ object TwoPlayersInterface extends JFXApp3:
       collectOne.onMouseClicked = (_) =>
           collectingCards(game.players.head, game.table, allMoves)
           update()
+          if game.gameMode == "OneVsBot" then
+              bot.get.botTurn(game.players.toSeq,
+                                Seq(playerOneCards, playerTwoCards),
+                                Seq(playerOneCollectedCards, playerTwoCollectedCards),
+                                Seq(placePOne, placePTwo),
+                                Seq(playPOne, playPTwo),
+                                Seq(collectOne, collectTwo),
+                                Seq(forfeitOne, forfeitTwo),
+                                Seq(playerOneCollecting, playerTwoCollecting),
+                                Seq(cardValueOne, cardValueTwo),
+                                game.table,
+                                tableCards,
+                                deck,
+                                numberOfDeckCards,
+                                Seq(player1Points, player2Points),
+                                allMoves,
+                                rounds,
+                                nextRoundButton)
           if winner.nonEmpty then
             if winner.length == 1 then
               winStage(winner.head, gameInfo, nextRoundButton, "points", player1)
@@ -565,6 +609,7 @@ object TwoPlayersInterface extends JFXApp3:
             else
               drawStage(winner, gameInfo, nextRoundButton, "points", player2)
 
+      startTurn(allMoves)
       update()
 
       root.setStyle(
@@ -616,7 +661,7 @@ object TwoPlayersInterface extends JFXApp3:
        this.onMouseClicked = (_) =>
          restartGame()
          TwoPlayersInterface.start()
-
+         
     val close = new Button("CLOSE"):
        this.font = Font.font("Times New Roman", 14)
        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
@@ -645,7 +690,7 @@ object TwoPlayersInterface extends JFXApp3:
     DataSaving.delete()
     val newRoot = new HBox()
     val drawRoot = new VBox():
-      this.minWidth <== stage.width/1.3
+      this.minWidth <== stage.width/1.345
       this.setAlignment(Pos.CENTER)
       this.spacing = 10.0
 

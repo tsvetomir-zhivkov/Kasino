@@ -713,6 +713,7 @@ object ThreePlayersInterface extends JFXApp3:
             else
               drawStage(winner, gameInfo, nextRoundButton, "points", player3)
 
+      startTurn(allMoves)
       update()
 
       root.setStyle(
@@ -793,7 +794,7 @@ object ThreePlayersInterface extends JFXApp3:
     DataSaving.delete()
     val newRoot = new HBox()
     val drawRoot = new VBox():
-      this.minWidth <== stage.width/1.3
+      this.minWidth <== stage.width/1.345
       this.setAlignment(Pos.CENTER)
       this.spacing = 10.0
 

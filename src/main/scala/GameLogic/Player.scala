@@ -16,7 +16,7 @@ class Player(val name: String):
   private var cardDrawn: Option[Card] = None
 
   // Method that checks if particular cards can be played
-  private def cardsThatCanBePlayed: Set[Card] =
+  protected def cardsThatCanBePlayed: Set[Card] =
     var tableValues: Seq[Int] = Seq()
     for i <- 1 to table.cards.length do
       tableValues = tableValues ++ table.cards.combinations(i).map( n => n.map( _.getCardValue ).sum )
@@ -53,11 +53,14 @@ class Player(val name: String):
   def playCard(card: Card, cardsToTake: Seq[Card]) =
     if (isCardPlayable(card) && cardAndTableValue(card, cardsToTake) && contains(table, cardsToTake)) || isPlayerLastRound then
       card.cardInCollectedCards()
-      if table.cards.toSet == cardsToTake.toSet && !isPlayerLastRound then
+      if cardsToTake.isEmpty then
+        this.hand -= card
+      else
+        if table.cards.toSet == cardsToTake.toSet && !isPlayerLastRound then
         card.brush()
-      this.hand -= card
-      this.collectedCards += card
-      collectCards(cardsToTake)
+        this.hand -= card
+        this.collectedCards += card
+        collectCards(cardsToTake)
 
   def pickCard(cards: Seq[Card]) =
     cards.foreach(_.cardInHand())

@@ -11,6 +11,8 @@ import scalafx.geometry.Insets
 // Methods that are necessary for implementing GUI and Game Logic connection
 object Helper:
 
+  var bot: Option[Bot] = None
+
   private var createdGame: Option[Game] = None
   private val gameIfErrorOccurs = new Game(Set(Player("Player1"), Player("Player2"), Player("Player3")), "OneVsOneVsOne" )
 
@@ -20,8 +22,11 @@ object Helper:
     case None => gameIfErrorOccurs
 
   // create a game
-  def createGame(names: Seq[String]) =
-    if names.length == 2 then
+  def createGame(names: Seq[String], difficulty: Int = 1) =
+    if names.length == 1 then
+      bot = Some(Bot(difficulty))
+      createdGame = Some(new Game(Set(Player(names.head), bot.get), "OneVsBot"))
+    else if names.length == 2 then
       createdGame = Some(new Game(names.map( player => new Player(player)).toSet, "OneVsOne"))
     else if names.length == 3 then
       createdGame = Some(new Game(names.map( player => new Player(player)).toSet, "OneVsOneVsOne"))
@@ -60,7 +65,6 @@ object Helper:
       for player <- players do
         if player.playersHand.size < 4 then
           player.pickCard(table.cardDeck.take(1))
-
 
   // Update player's hand (images)
   private def playerHand(player: Player) = player.playersHand.map(cardsAsPictures(_))
@@ -116,7 +120,7 @@ object Helper:
     // Updating player's hands, collected cards and buttons
     for (player, index) <- players.zipWithIndex do
       // finnish the round if it's last round and player has cards, but there are no cards on the table
-      //collectIfLastRound(player, table)
+      //  collectIfLastRound(player, table)
       // clearing the previous state
       collectedCards(index).children.clear()
       hands(index).children.clear()
@@ -238,7 +242,8 @@ object Helper:
     player.unchooseCard()
     updateMoves(s"${player.name} placed ${card}", allMoves)
     createAFile(game)
-    nextTurn(player, allMoves)
+    if game.gameMode != "OneVsBot" then
+      nextTurn(player, allMoves)
 
 
   // player playing a card
@@ -253,8 +258,11 @@ object Helper:
     player.playerChosenCard match
       case Some(card) =>
         if isLastMove(player) then
-          (Seq(card) ++ table.cards).foreach( card => noChosenCardTable(cardsAsPictures(card)) )
-          player.playCard(card, table.cards.toSeq)
+          if table.cards.isEmpty then
+            player.playCard(card, Seq[Card]())
+          else
+            (Seq(card) ++ table.cards).foreach( card => noChosenCardTable(cardsAsPictures(card)) )
+            player.playCard(card, table.cards.toSeq)
           // updating the move chat
           collectCardOnTableMove(player, table, allMoves)
         else
@@ -262,7 +270,8 @@ object Helper:
           player.playCard(card, table.chosenCardsByPlayer.toSeq)
           // updating the move chat
           collectCardOnTableMove(player, table, allMoves)
-          nextTurn(player, allMoves)
+          if game.gameMode != "OneVsBot" then
+            nextTurn(player, allMoves)
         // player doesn't have a chosen card
         player.unchooseCard()
         playerIsNotPlayingACard()
@@ -366,6 +375,9 @@ object Helper:
     game.nextPlayerToPlay()
     updateMoves(s"${player.name}'s turn", allMoves)
 
+  def startTurn(allMoves: Seq[Label]) =
+    updateMoves(s"${playerTurn.name}'s turn", allMoves)
+
   // Check if it's player's last round
   private def isLastMove(player: Player) = player.isPlayerLastRound
 
@@ -373,8 +385,9 @@ object Helper:
 
   // if it's last round but there aren't cards on the table, it will automatically collect it
   private def collectIfLastRound(player: Player, table: Table) =
-    if player.playersHand.nonEmpty && isLastMove(player) then
-      player.collectCards(player.playersHand.toSeq)
+    if player.playersHand.nonEmpty && isLastMove(player) && table.cards.isEmpty &&
+      table.players.filter( _ == player).forall( _.playersHand.isEmpty ) then
+        player.collectCards(player.playersHand.toSeq)
 
   private def roundEnds(points: Seq[Seq[Label]], game: Game, nextRound: Button) =
     if game.table.cards.isEmpty && game.table.cardDeck.deck.isEmpty && game.players.forall( _.playersHand.isEmpty ) then
@@ -413,11 +426,11 @@ object Helper:
     allMoves.last.text = newMove
 
   // when card clicked, it will show it in the chat
-  private def chooseCardMove(player: Player, card: ImageView, allMoves: Seq[Label]) =
+  def chooseCardMove(player: Player, card: ImageView, allMoves: Seq[Label]) =
     updateMoves(s"${player.name} chose ${getCardByImage(card)} from hand", allMoves)
 
   // when cards on table clicked, it will show them in the chat
-  private def chooseCardOnTableMove(player: Player, table: Table, allMoves: Seq[Label]) =
+  def chooseCardOnTableMove(player: Player, table: Table, allMoves: Seq[Label]) =
     var chosenCards = ""
     for card <- table.chosenCardsByPlayer do
       if card == table.chosenCardsByPlayer.last then
@@ -429,10 +442,13 @@ object Helper:
   private def collectCardOnTableMove(player: Player, table: Table, allMoves: Seq[Label]) =
     var chosenCards = ""
     for card <- Seq(player.playerChosenCard.get) ++ table.chosenCardsByPlayer do
-      if card == table.chosenCardsByPlayer.last then
-        chosenCards += card.toString
+      if table.chosenCardsByPlayer.isEmpty then
+        chosenCards += player.playerChosenCard.get.name
       else
-        chosenCards += card.toString + ", "
+        if card == table.chosenCardsByPlayer.last then
+          chosenCards += card.toString
+        else
+          chosenCards += card.toString + ", "
     updateMoves(s"${player.name} collected ${chosenCards} from table", allMoves)
     
   // restart game

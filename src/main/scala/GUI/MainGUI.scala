@@ -80,7 +80,12 @@ object MainGUI extends JFXApp3:
       val buttons = new HBox():
         this.setAlignment(Pos.CENTER)
         this.spacing = 10.0
-  
+
+      // bot's difficulty
+      val difficultyB = new ChoiceBox[String](ObservableBuffer("EASY", "MEDIUM", "HARD")):
+        this.value = "EASY"
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+
       val createGame = new Button("CREATE"):
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.font = Font.font("Times New Roman", 14)
@@ -104,7 +109,21 @@ object MainGUI extends JFXApp3:
               else
                 Helper.createGame(Seq(player1Name.getText, player2Name.getText, player3Name.getText))
                 ThreePlayersInterface.start()
-  
+
+            case "1 VS BOT" =>
+              if player1Name.text.value.isEmpty then
+                errorStage("Name required to create a game")
+              else if player1Name.text.value == "Otto Seppälä" then
+                errorStage("Name must be unique")
+              else
+                Helper.createGame(Seq(player1Name.getText),
+                  difficultyB.getValue match
+                    case "EASY" => 1
+                    case "MEDIUM" => 2
+                    case "HARD" => 3
+                )
+                TwoPlayersInterface.start()
+
       buttons.children = Seq(createGame, closeGame2)
   
       gameMode.value.onChange{(_, _, value) =>
@@ -116,10 +135,11 @@ object MainGUI extends JFXApp3:
             playersInfo.children = Seq(gameMode, player1Name, player2Name, player3Name, buttons)
             labels.children = Seq(player1L, player2L, player3L)
           case "1 VS BOT" =>
-            playersInfo.children = Seq(gameMode, player1Name, buttons)
-            labels.children = Seq(player1L)
+            playersInfo.children = Seq(gameMode, difficultyB, player1Name, buttons)
+            labels.children = Seq(new Label(" "), player1L)
       }
-  
+
+
       // textBoxes, choiceBox and button
       playersInfo.children = Seq(gameMode, player1Name, player2Name, buttons)
       // labels
