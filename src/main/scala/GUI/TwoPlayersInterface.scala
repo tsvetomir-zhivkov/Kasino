@@ -478,8 +478,8 @@ object TwoPlayersInterface extends JFXApp3:
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
           if game.gameMode == "OneVsBot" then
-              createGame(Seq(game.players.head.name))
-          else createGame(game.players.map(_.name).toSeq)
+              createGame(Seq(game.players.head.name), "OneVsBot")
+          else createGame(game.players.map(_.name).toSeq, "OneVsOne")
       val forfeitTwo = new Button("FORFEIT"):
         if game.gameMode == "OneVsBot" then
           this.setVisible(false)
@@ -491,7 +491,7 @@ object TwoPlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player2)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player2)
-          createGame(game.players.map(_.name).toSeq)
+          createGame(game.players.map(_.name).toSeq, "OneVsOne")
 
       val cardValueOne = new Label("What"):
         this.margin = Insets(0,0,5,0)
@@ -559,7 +559,8 @@ object TwoPlayersInterface extends JFXApp3:
                                 Seq(player1Points, player2Points),
                                 allMoves,
                                 rounds,
-                                nextRoundButton)
+                                nextRoundButton,
+                                gameInfo)
 
       placePTwo.onMouseClicked = (_) =>
             placingCard(game.players.last, game.players.last.playerChosenCard.getOrElse(throw Exception()), allMoves)
@@ -576,6 +577,11 @@ object TwoPlayersInterface extends JFXApp3:
       collectOne.onMouseClicked = (_) =>
           collectingCards(game.players.head, game.table, allMoves)
           update()
+          if winner.nonEmpty then
+            if winner.length == 1 then
+              winStage(winner.head, gameInfo, nextRoundButton, "points", player1)
+            else
+              drawStage(winner, gameInfo, nextRoundButton, "points", player1)
           if game.gameMode == "OneVsBot" then
               bot.get.botTurn(game.players.toSeq,
                                 Seq(playerOneCards, playerTwoCards),
@@ -593,12 +599,8 @@ object TwoPlayersInterface extends JFXApp3:
                                 Seq(player1Points, player2Points),
                                 allMoves,
                                 rounds,
-                                nextRoundButton)
-          if winner.nonEmpty then
-            if winner.length == 1 then
-              winStage(winner.head, gameInfo, nextRoundButton, "points", player1)
-            else
-              drawStage(winner, gameInfo, nextRoundButton, "points", player1)
+                                nextRoundButton,
+                                gameInfo)
 
       collectTwo.onMouseClicked = (_) =>
           collectingCards(game.players.last, game.table, allMoves)
@@ -624,7 +626,7 @@ object TwoPlayersInterface extends JFXApp3:
       case e: Exception => errorStage(e.toString)
 
 
-  private def winStage(player: Player, info: VBox, nextRoundB: Button, reason: String, forfeitP: Player) =
+  def winStage(player: Player, info: VBox, nextRoundB: Button, reason: String, forfeitP: Player) =
 
     // Delete the game
     DataSaving.delete()
@@ -638,7 +640,7 @@ object TwoPlayersInterface extends JFXApp3:
       this.font = Font.font("Times New Romans", 32)
       this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: bold;")
 
-    val winner = new Label("WINNER: " + player.name):
+    val winnerL = new Label("WINNER: " + player.name):
       this.font = Font.font("Times New Romans", 25)
       this.setStyle("-fx-text-fill: white;" + "-fx-font-weight: regular;")
 
@@ -670,7 +672,7 @@ object TwoPlayersInterface extends JFXApp3:
          stage.close()
 
     buttons.children.addAll(restart, close)
-    winRoot.children.addAll(gameOver, winner, reasonL, buttons)
+    winRoot.children.addAll(gameOver, winnerL, reasonL, buttons)
     newRoot.children.addAll(winRoot, info)
 
      newRoot.setStyle(
@@ -684,7 +686,7 @@ object TwoPlayersInterface extends JFXApp3:
     stage.scene = winScene
 
 
-  private def drawStage(players: Seq[Player], info: VBox, nextRoundB: Button, reason: String, forfeitP: Player) =
+  def drawStage(players: Seq[Player], info: VBox, nextRoundB: Button, reason: String, forfeitP: Player) =
 
     // Delete the game
     DataSaving.delete()

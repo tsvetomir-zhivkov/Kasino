@@ -22,14 +22,12 @@ object Helper:
     case None => gameIfErrorOccurs
 
   // create a game
-  def createGame(names: Seq[String], difficulty: Int = 1) =
-    if names.length == 1 then
+  def createGame(names: Seq[String], gameMode: String, difficulty: Int = 1) =
+    if gameMode == "OneVsBot" then
       bot = Some(Bot(difficulty))
-      createdGame = Some(new Game(Set(Player(names.head), bot.get), "OneVsBot"))
-    else if names.length == 2 then
-      createdGame = Some(new Game(names.map( player => new Player(player)).toSet, "OneVsOne"))
-    else if names.length == 3 then
-      createdGame = Some(new Game(names.map( player => new Player(player)).toSet, "OneVsOneVsOne"))
+      createdGame = Some(new Game(Set(Player(names.head), bot.get), gameMode))
+    else
+      createdGame = Some(new Game(names.map( player => new Player(player)).toSet, gameMode))
     game
 
   // Gap between cards in the GUI
@@ -241,9 +239,9 @@ object Helper:
     player.placeCard(card)
     player.unchooseCard()
     updateMoves(s"${player.name} placed ${card}", allMoves)
-    createAFile(game)
     if game.gameMode != "OneVsBot" then
-      nextTurn(player, allMoves)
+      nextTurn(allMoves)
+    createAFile(game)
 
 
   // player playing a card
@@ -271,7 +269,7 @@ object Helper:
           // updating the move chat
           collectCardOnTableMove(player, table, allMoves)
           if game.gameMode != "OneVsBot" then
-            nextTurn(player, allMoves)
+            nextTurn(allMoves)
         // player doesn't have a chosen card
         player.unchooseCard()
         playerIsNotPlayingACard()
@@ -371,9 +369,10 @@ object Helper:
     collect.setDisable( if isLastMove(player) then table.chosenCardsByPlayer.toSet != table.cards.toSet else !(table.valueOfChosenCards == player.valueOfChosenCard && table.valueOfChosenCards != 0))
 
   // next player to play
-  private def nextTurn(player: Player, allMoves: Seq[Label]) =
+  private def nextTurn(allMoves: Seq[Label]) =
+    println("HA")
     game.nextPlayerToPlay()
-    updateMoves(s"${player.name}'s turn", allMoves)
+    updateMoves(s"${playerTurn.name}'s turn", allMoves)
 
   def startTurn(allMoves: Seq[Label]) =
     updateMoves(s"${playerTurn.name}'s turn", allMoves)

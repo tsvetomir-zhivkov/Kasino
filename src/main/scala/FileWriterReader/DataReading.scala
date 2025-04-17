@@ -19,6 +19,7 @@ object DataReading:
     val playerNames: Buffer[String] = Buffer()
     val playerInfo: Buffer[String] = Buffer()
     val tableInfo: Buffer[String] = Buffer()
+    var gameMode: String = ""
 
     var line = lineReader.readLine()
 
@@ -34,8 +35,9 @@ object DataReading:
 
         tableInfo.append(info.drop(1).mkString(","))
 
+      else  gameMode = info.head
       line = lineReader.readLine()
 
-    val game = createGame(playerNames.toSeq)
+    val game = createGame(playerNames.toSeq, gameMode)
     game.loadGame(playerInfo.toSeq, tableInfo.toSeq)
 

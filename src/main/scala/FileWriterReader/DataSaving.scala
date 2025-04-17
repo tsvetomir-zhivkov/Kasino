@@ -12,7 +12,9 @@ object DataSaving:
   def createAFile(game: Game) =
     try
       val fileWriter = new PrintWriter(new File(fileName))
-  
+      
+      fileWriter.write(game.gameMode + "\n")
+      
       for player <- game.players do
         val playerInfo = Seq("P",
           player.name, player.getPoints.toString,
@@ -26,7 +28,7 @@ object DataSaving:
         table.cards.length.toString,
         table.cards.map( _.toString ).mkString(","),
         table.cardDeck.deck.length.toString,
-        table.cardDeck.deck.map( _.toString ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+        table.cardDeck.deck.map( _.toString )mkString(",")).filter( _.nonEmpty ).mkString(",")
   
       fileWriter.write(tableInfo)
       fileWriter.close()

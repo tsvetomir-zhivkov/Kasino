@@ -1,8 +1,9 @@
 package GameLogic
 
 import GUI.Helper.*
+import GUI.TwoPlayersInterface
 import scalafx.scene.control.{Button, Label}
-import scalafx.scene.layout.{FlowPane, HBox, StackPane}
+import scalafx.scene.layout.{FlowPane, HBox, StackPane, VBox}
 
 import scala.util.Random
 
@@ -26,7 +27,9 @@ class Bot(difficulty: Int) extends Player("Otto Seppälä"):
       playersInfo: Seq[Seq[Label]],
       allMoves: Seq[Label],
       roundsInfo: Seq[Label],
-      nextRoundButton: Button) =
+      nextRoundButton: Button,
+      gameInfo: VBox) =
+
     Random.setSeed(System.nanoTime())
     difficulty match
       case 1 =>
@@ -87,3 +90,10 @@ class Bot(difficulty: Int) extends Player("Otto Seppälä"):
           allMoves: Seq[Label],
           roundsInfo: Seq[Label],
           nextRoundButton: Button)
+
+        if winner.nonEmpty then
+          println("yes")
+          if winner.length == 1 then
+            TwoPlayersInterface.winStage(winner.head, gameInfo, nextRoundButton,  "points", this)
+          else
+            TwoPlayersInterface.drawStage(winner, gameInfo, nextRoundButton, "points", this)

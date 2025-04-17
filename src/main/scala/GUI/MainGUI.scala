@@ -97,7 +97,7 @@ object MainGUI extends JFXApp3:
               else if player1Name.text.value == player2Name.text.value then
                 errorStage("Names must be unique")
               else
-                Helper.createGame(Seq(player1Name.getText, player2Name.getText))
+                Helper.createGame(Seq(player1Name.getText, player2Name.getText), "OneVsOne")
                 TwoPlayersInterface.start()
   
             case "1 VS 1 VS 1" =>
@@ -107,7 +107,7 @@ object MainGUI extends JFXApp3:
                 player2Name.text.value == player3Name.text.value then
                 errorStage("Names must be unique")
               else
-                Helper.createGame(Seq(player1Name.getText, player2Name.getText, player3Name.getText))
+                Helper.createGame(Seq(player1Name.getText, player2Name.getText, player3Name.getText), "OneVsOneVsOne")
                 ThreePlayersInterface.start()
 
             case "1 VS BOT" =>
@@ -116,7 +116,7 @@ object MainGUI extends JFXApp3:
               else if player1Name.text.value == "Otto Seppälä" then
                 errorStage("Name must be unique")
               else
-                Helper.createGame(Seq(player1Name.getText),
+                Helper.createGame(Seq(player1Name.getText), "OneVsBot",
                   difficultyB.getValue match
                     case "EASY" => 1
                     case "MEDIUM" => 2
@@ -203,6 +203,9 @@ object MainGUI extends JFXApp3:
         this.onMouseClicked = (_) =>
           DataReading.loadGame()
           game.gameMode match
+            case "OneVsBot" =>
+              TwoPlayersInterface.start()
+              loadStage.close()
             case "OneVsOne" =>
               TwoPlayersInterface.start()
               loadStage.close()

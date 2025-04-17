@@ -585,7 +585,7 @@ object ThreePlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player1)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
-          createGame(game.players.map(_.name).toSeq)
+          createGame(game.players.map(_.name).toSeq, game.gameMode)
       val forfeitTwo = new Button("FORFEIT"):
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
@@ -595,7 +595,7 @@ object ThreePlayersInterface extends JFXApp3:
             winStage(winners.head, gameInfo, nextRoundButton, "forfeit", player2)
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player2)
-          createGame(game.players.map(_.name).toSeq)
+          createGame(game.players.map(_.name).toSeq, game.gameMode)
       val forfeitThree = new Button("FORFEIT"):
         this.font = Font.font("Times New Roman", 14)
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
