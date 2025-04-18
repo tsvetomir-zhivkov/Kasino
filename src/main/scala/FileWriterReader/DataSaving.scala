@@ -16,13 +16,23 @@ object DataSaving:
       fileWriter.write(game.gameMode + "\n")
       
       for player <- game.players do
-        val playerInfo = Seq("P",
-          player.name, player.getPoints.toString,
-          player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
-          player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+        player match
+          case bot: Bot =>
+             val playerInfo = Seq("B",
+                player.name, bot.difficulty.toString, player.getPoints.toString,
+                player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
+                player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
+
+             fileWriter.write(playerInfo + "\n")
+
+          case player: Player =>
+            val playerInfo = Seq("P",
+              player.name, player.getPoints.toString,
+              player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
+              player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
   
-        fileWriter.write(playerInfo + "\n")
-  
+              fileWriter.write(playerInfo + "\n")
+
       val table = game.table
       val tableInfo = Seq("T", game.turn.name,
         table.cards.length.toString,
