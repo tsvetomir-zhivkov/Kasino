@@ -5,6 +5,7 @@ import java.io.*
 import scala.collection.mutable.Buffer
 import GUI.Helper.*
 
+// Reading Data
 object DataReading:
   
   private val fileName = DataSaving.fileName

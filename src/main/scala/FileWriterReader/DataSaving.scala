@@ -4,6 +4,7 @@ import GameLogic.*
 
 import java.io.{File, FileWriter, PrintWriter}
 
+// Saving data
 object DataSaving:
 
   val fileName = "lastGame.txt"
