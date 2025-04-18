@@ -478,7 +478,10 @@ object TwoPlayersInterface extends JFXApp3:
           else
             drawStage(winners, gameInfo, nextRoundButton, "forfeit", player1)
           if game.gameMode == "OneVsBot" then
-              createGame(Seq(game.players.head.name), "OneVsBot")
+              createGame(Seq(game.players.head.name), "OneVsBot",
+                player2 match
+                  case bot: Bot => bot.difficulty
+                  case _ => 1) 
           else createGame(game.players.map(_.name).toSeq, "OneVsOne")
       val forfeitTwo = new Button("FORFEIT"):
         if game.gameMode == "OneVsBot" then

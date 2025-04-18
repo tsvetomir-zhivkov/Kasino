@@ -123,7 +123,7 @@ object Helper:
       collectedCards(index).children.clear()
       hands(index).children.clear()
       // player's hand (player's cards). Player is able to choose visually cards and see or unsee card depending on this is it his turn or not
-      val playerCards = if playerTurn == player then playerHand(player) else player.playersHand.map(backImage(_))
+      val playerCards = if playerTurn == player && !playerTurn.isInstanceOf[Bot] then playerHand(player) else player.playersHand.map(backImage(_))
       // player's collected cards
       val playerCollectedCards = collected(player)
       // If player is playing a card, the 'Collect' button and info is shown

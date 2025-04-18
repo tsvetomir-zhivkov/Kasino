@@ -7,7 +7,7 @@ class Game(val players: Set[Player], val gameMode: String): //val gameMode: Game
 
   val table: Table = Table()
   players.foreach(table.joinTable(_))
-  val pointsToWin = 2
+  val pointsToWin = 16
   
   private var currentRound = 1
   private var round = Round(currentRound, players)

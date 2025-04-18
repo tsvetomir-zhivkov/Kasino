@@ -41,6 +41,12 @@ object MainGUI extends JFXApp3:
         this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
         this.onMouseClicked = (_) =>
           stage.close()
+
+      val closeGame3 = new Button("CLOSE"):
+        this.font = Font.font("Times New Roman", 12)
+        this.setStyle("-fx-background-color: white;" + "-fx-text-fill: black;")
+        this.onMouseClicked = (_) =>
+          stage.close()
   
       val startGameB = new Button("START A NEW GAME"):
         this.setBorder(Border.stroke(White))
@@ -139,6 +145,19 @@ object MainGUI extends JFXApp3:
             labels.children = Seq(new Label(" "), player1L)
       }
 
+      val hardBot = new Label("Bot is currently unavailable - coming soon!"):
+         this.setStyle("-fx-background-color: rgba(0,0,0,0.7);" + "-fx-text-fill: white;" + "-fx-font-weight: bold;")
+         this.font = Font.font("Times New Romans", 16)
+
+      difficultyB.value.onChange{(_,_, value) =>
+        value match
+          case "HARD" =>
+            playersInfo.children = Seq(gameMode, difficultyB, player1Name, hardBot, closeGame3)
+            labels.children = Seq(player1L)
+          case _ =>
+            playersInfo.children = Seq(gameMode, difficultyB, player1Name, buttons)
+            labels.children = Seq(new Label(" "), player1L)
+      }
 
       // textBoxes, choiceBox and button
       playersInfo.children = Seq(gameMode, player1Name, player2Name, buttons)
