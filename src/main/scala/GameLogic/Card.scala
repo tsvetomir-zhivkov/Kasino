@@ -30,6 +30,10 @@ trait Card:
     inHand = false
   
   def brush() = mökki = true
+  
+  def reset() =
+    this.cardInCollectedCards()
+    this.mökki = false
 // All cards will be implemented by objects
 
 // Diamonds

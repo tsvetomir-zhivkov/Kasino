@@ -69,3 +69,7 @@ The easy bot is too hard for some reason, it beats me every time by random choos
 I will push the lastGame, so you can see
 
 Medium bot done, for some reason it is impossible to beat :(
+
+19.04
+Some bugs fixed, round bug (round was not updating when saving a file of the game), mökki bug (mökki cards didn't reset) and
+player's points bug (when game is played, the points weren't saving in the file of the game)

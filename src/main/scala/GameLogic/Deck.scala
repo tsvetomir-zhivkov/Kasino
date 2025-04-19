@@ -39,7 +39,9 @@ class Deck:
       cards = cards.drop(n)
       card.toSeq
 
-  def reset() = cards = allCards.clone()
+  def reset() =
+    cards = allCards.clone()
+    cards.foreach( _.reset() )
 
   //load the deck from the last game
   def loadDeck(loadCards: Seq[Card]) =

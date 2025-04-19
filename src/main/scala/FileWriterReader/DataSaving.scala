@@ -20,7 +20,7 @@ object DataSaving:
         player match
           case bot: Bot =>
              val playerInfo = Seq("B",
-                player.name, bot.difficulty.toString, player.getPoints.toString,
+                player.name, bot.difficulty.toString, game.getPlayersPoints(player).toString,
                 player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
                 player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
 
@@ -28,14 +28,14 @@ object DataSaving:
 
           case player: Player =>
             val playerInfo = Seq("P",
-              player.name, player.getPoints.toString,
+              player.name, game.getPlayersPoints(player).toString,
               player.playersHand.length.toString, player.playersHand.map( _.toString ).mkString(","),
               player.playersCollectedCard.length.toString, player.playersCollectedCard.map( card => card.toString + ":" + card.mökki ).mkString(",")).filter( _.nonEmpty ).mkString(",")
   
               fileWriter.write(playerInfo + "\n")
 
       val table = game.table
-      val tableInfo = Seq("T", game.turn.name,
+      val tableInfo = Seq("T", game.turn.name, game.getCurrentRound.toString,
         table.cards.length.toString,
         table.cards.map( _.toString ).mkString(","),
         table.cardDeck.deck.length.toString,

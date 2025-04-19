@@ -1,7 +1,7 @@
 package GUI
 
 import FileWriterReader.DataSaving
-import GUI.Test.stage
+
 import GameLogic.*
 import javafx.geometry.{HPos, Pos, VPos}
 import scalafx.application.JFXApp3
@@ -103,7 +103,7 @@ object ThreePlayersInterface extends JFXApp3:
       playersG.add(player3LPoints, 1, 2)
 
       // Round info
-      val currentRoundL = new Label("Current round: " + game.getRound.ID.toString):
+      val currentRoundL = new Label("Current round: " + game.getCurrentRound):
         this.margin = Insets(0,0,5,5)
         this.font = Font.font("Times New Roman", 16)
         this.minWidth <== stage.width/(13/3)
@@ -115,7 +115,7 @@ object ThreePlayersInterface extends JFXApp3:
         this.minWidth <== stage.width/(13/3)
         this.setDisable(true)
 
-      val lastRound = new Label("Last round: " + scala.math.max(game.getRound.ID - 1, 1).toString):
+      val lastRound = new Label("Last round: " + scala.math.max(game.getCurrentRound - 1, 1).toString):
         this.font = Font.font("Times New Roman", 16)
         this.margin = Insets(0,0,5,5)
         this.setStyle("-fx-text-fill: black;")

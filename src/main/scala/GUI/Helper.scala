@@ -370,7 +370,6 @@ object Helper:
 
   // next player to play
   private def nextTurn(allMoves: Seq[Label]) =
-    println("HA")
     game.nextPlayerToPlay()
     updateMoves(s"${playerTurn.name}'s turn", allMoves)
 

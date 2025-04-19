@@ -97,11 +97,13 @@ class Game(val players: Set[Player], val gameMode: String): //val gameMode: Game
           startIndex += 1
 
         // laod player's cards
-        this.players.toSeq(index).loadGame(points, pHandC, pCCC.toSeq)
+        val currentPlayer = this.players.toSeq(index)
+        currentPlayer.loadGame(points, pHandC, pCCC.toSeq)
+        playersPoints(currentPlayer).append(Seq(currentPlayer.getPoints))
 
       // table
       if tableInfo.length > 1 || tableInfo.length < 0 then
-        throw Exception()
+        throw Exception("File reading issue")
 
       var infoT = tableInfo.head.split(",")
 
@@ -110,10 +112,17 @@ class Game(val players: Set[Player], val gameMode: String): //val gameMode: Game
 
       playerToPlay = this.players.filter( _.name == playerTurn ).head
 
+      val roundNumber = infoT.head
+      infoT = infoT.drop(1)
+
+      this.currentRound = roundNumber.toInt
+
       val howManyCardOnTable = infoT.head.toInt
       infoT = infoT.drop(1)
 
       val cardsOnTable = infoT.take(howManyCardOnTable).map( stringToCard(_) )
+      cardsOnTable.foreach( _.cardOnTable() )
+
       infoT = infoT.drop(howManyCardOnTable)
 
       val howManyDeck = infoT.head.toInt
@@ -129,16 +138,12 @@ class Game(val players: Set[Player], val gameMode: String): //val gameMode: Game
 
   def isThereAWinner: Seq[Player] =
     val playersAndPoints = players.toSeq.zip(players.toSeq.map(getPoints(_)))
-    println(playersAndPoints)
     val winner = playersAndPoints.filter( (player, points) => points >= pointsToWin && points == playersAndPoints.maxBy(_._2)._2)
     if winner.isEmpty then
       Seq()
     else
       winner.map( (player, points) => player).toSeq
 
+  def getPlayersPoints(player: Player): Int = playersPoints(player).flatten.sum
 
-trait GameMode
-
-trait OneVsOne extends GameMode
-
-trait OneVsOneVsOne extends GameMode
+  def getCurrentRound = currentRound
