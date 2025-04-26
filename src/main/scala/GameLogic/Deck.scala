@@ -34,7 +34,7 @@ class Deck:
 
   def deck = cards
 
-  def take(n: Int) =
+  def take(n: Int): Seq[Card] =
       val card = cards.take(n)
       cards = cards.drop(n)
       card.toSeq

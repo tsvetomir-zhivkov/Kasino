@@ -42,7 +42,7 @@ class Player(val name: String):
   // Method that checks if the played card and the chosen card on the table have the same value
   // Player can pick for example 4 as well as the combination of 3 and A with a 4
   private def cardAndTableValue(card: Card, cardsToTake: Seq[Card]): Boolean =
-    cardsToTake.map( _.getCardValue ).sum % card.getCardValue == 0
+    (cardsToTake.map( _.getCardValue ).sum) / card.getCardValue == 1
 
   // Method that checks if all cards that player wants to take are on the table
   private def contains(table: Table, cardsToTake: Seq[Card]) =
@@ -119,6 +119,5 @@ class Player(val name: String):
     hand.appendAll(loadHand)
     collectedCards.appendAll(loadCollectedCards)
   
-  //def addPoints(pointsFromGame: Int) = points += pointsFromGame
   
   def pointsToZero() = points = 0

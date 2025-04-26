@@ -56,7 +56,7 @@ Data is saved into a file (overwriting the file after each move)
 MainGUI works, if names given, they will be used in the game
 Statistics and other info implemented
 
-Today:
+Today (date unknown):
 Game is playable, we have also better GUI. Data saving and reading is working. User can continue a previous game
 
 16.04
@@ -73,3 +73,6 @@ Medium bot done, for some reason it is impossible to beat :(
 19.04
 Some bugs fixed, round bug (round was not updating when saving a file of the game), mökki bug (mökki cards didn't reset) and
 player's points bug (when game is played, the points weren't saving in the file of the game)
+
+26.4
+Project documentation is ready. Small bugs fixed and println-commands removed.

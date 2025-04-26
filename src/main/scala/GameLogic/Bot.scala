@@ -44,7 +44,6 @@ class Bot(val difficulty: Int) extends Player("Otto Seppälä"):
       index += 1
 
     goodCombinations = goodCombinations.filter(_._2.nonEmpty)
-    println(goodCombinations)
     val bestCombs = goodCombinations.map( (card, comb) => card -> comb.maxBy(_.length) )
     if goodCombinations.isEmpty then (this.playersHand(Random.nextInt(playersHand.length)), Seq[Card]()) else bestCombs.maxBy(_._2.length)
 
@@ -123,7 +122,6 @@ class Bot(val difficulty: Int) extends Player("Otto Seppälä"):
           nextRoundButton: Button)
 
         if winner.nonEmpty then
-          println("yes")
           if winner.length == 1 then
             TwoPlayersInterface.winStage(winner.head, gameInfo, nextRoundButton,  "points", this)
           else
@@ -139,9 +137,6 @@ class Bot(val difficulty: Int) extends Player("Otto Seppälä"):
             if futurePossibleComb.nonEmpty then
               cardsAndFutureCombs = cardsAndFutureCombs + (card -> futurePossibleComb)
           val (cardToPlace, cardsToTakeInFuture) = checkForGoodCombinations(cardsAndFutureCombs.keys.toSeq, cardsAndFutureCombs)
-          println("PLACINGg")
-          println(cardToPlace)
-          println(cardsToTakeInFuture)
           this.chooseCard(cardToPlace)
           chooseCardMove(this, cardsAsPictures(cardToPlace), allMoves)
           placingCard(this, this.playerChosenCard.get, allMoves)
@@ -158,9 +153,6 @@ class Bot(val difficulty: Int) extends Player("Otto Seppälä"):
               chooseCardMove(this, cardsAsPictures(this.playersHand.head), allMoves)
           else
             val (cardToPlay, cardsToTake) = checkForGoodCombinations(cardsThatCanBePlayed.toSeq, cardCombinations)
-            println("PLAYING")
-            println(cardToPlay)
-            println(cardsToTake)
             this.chooseCard(cardToPlay)
             chooseCardMove(this, cardsAsPictures(cardToPlay), allMoves)
             for card <- cardsToTake do
@@ -189,7 +181,6 @@ class Bot(val difficulty: Int) extends Player("Otto Seppälä"):
           nextRoundButton: Button)
 
         if winner.nonEmpty then
-          println("yes")
           if winner.length == 1 then
             TwoPlayersInterface.winStage(winner.head, gameInfo, nextRoundButton,  "points", this)
           else
