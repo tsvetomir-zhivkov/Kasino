@@ -631,7 +631,6 @@ object ThreePlayersInterface extends JFXApp3:
 
       playerOneFunctionality.addRow(0, playerOneCollecting)
       playerTwoFunctionality.addRow(1, playerTwoCollecting)
-      //playerThreeFunctionality.addColumn(1, playerThreeCollecting)
 
       playerOne.addColumn(2, playerOneButtons)
       playerTwo.addColumn(2, playerTwoButtons)

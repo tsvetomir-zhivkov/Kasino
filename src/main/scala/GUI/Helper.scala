@@ -365,7 +365,6 @@ object Helper:
   // + the card that the player is playing
   private def valuesOfCards(label: Label, table: Table, player: Player, collect: Button) =
     label.text = s"${table.valueOfChosenCards}/${player.valueOfChosenCard}"
-    // TODO: if multiple cards are picked with same value, player can pick them. Example: 2,3 and 5 with card 5.
     collect.setDisable( if isLastMove(player) then table.chosenCardsByPlayer.toSet != table.cards.toSet else !(table.valueOfChosenCards == player.valueOfChosenCard && table.valueOfChosenCards != 0))
 
   // next player to play

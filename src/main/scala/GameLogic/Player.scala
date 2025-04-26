@@ -31,11 +31,6 @@ class Player(val name: String):
       table.players.foreach( _.pickCard(table.cardDeck.take(2)) )
       table.putCard(table.cardDeck.take(2))
 
-  // deal only to players (when there are still cards on the table)
-  /*private def dealToPlayers(): Unit =
-    for i <- 0 until 2 do
-      table.players.foreach( _.pickCard(table.cardDeck.take(2)) )*/
-
   // deal cards based on the situation
   def deal(): Unit =  dealCards() 
 
@@ -47,9 +42,7 @@ class Player(val name: String):
   // Method that checks if all cards that player wants to take are on the table
   private def contains(table: Table, cardsToTake: Seq[Card]) =
     cardsToTake.forall( table.cards.contains(_) )
-    
-  // TODO: throw exception
-  // TODO: table.cards.containsSlice(cardsToTake) not working, should fix it
+
   def playCard(card: Card, cardsToTake: Seq[Card]) =
     if (isCardPlayable(card) && cardAndTableValue(card, cardsToTake) && contains(table, cardsToTake)) || isPlayerLastRound then
       card.cardInCollectedCards()
