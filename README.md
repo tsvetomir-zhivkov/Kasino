@@ -1,1 +1,2 @@
-I will write here information about the game
+- Start the game by launching the MainGUI
+  - You can find the user guide in the documentation of the project
